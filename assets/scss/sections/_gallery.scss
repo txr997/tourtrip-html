@@ -1,0 +1,203 @@
+@use '../abstracts/variables' as *;
+
+
+/*
+    tt-gallery-2-start
+*/
+.tt-gallery-2 {
+    // 1920 x 837: 132 on top, the collage 573, 132 below; the cream plate (1840 wide, 24 radius) runs from the top to 132 above the foot
+    &-area {
+        --tt-gal-pad: 132px;
+        position: relative;
+        padding: var(--tt-gal-pad) 0;
+        background: #fff;
+
+        @media #{$xxl} {
+            --tt-gal-pad: 120px;
+        }
+
+        @media #{$xl} {
+            --tt-gal-pad: 108px;
+        }
+
+        @media #{$lg} {
+            --tt-gal-pad: 96px;
+        }
+
+        @media #{$md} {
+            --tt-gal-pad: 80px;
+        }
+
+        @media #{$xs} {
+            --tt-gal-pad: 56px;
+        }
+    }
+
+    // #FFF8ED fading to nothing at the foot
+    &-plate {
+        position: absolute;
+        top: 0;
+        right: 40px;
+        bottom: var(--tt-gal-pad);
+        left: 40px;
+        border-radius: 24px 24px 0 0;
+        background: linear-gradient(to bottom, #FFF8ED, rgb(255 248 237 / 0%));
+
+        @media #{$xl,$lg} {
+            right: 24px;
+            left: 24px;
+        }
+
+        @media #{$md,$sm,$xs} {
+            right: 12px;
+            left: 12px;
+            border-radius: 16px 16px 0 0;
+        }
+    }
+
+    // 1400 x 573: every piece is placed in % of it; the words scale with it (cqw)
+    &-box {
+        position: relative;
+        container-type: inline-size;
+        aspect-ratio: 1400 / 573;
+
+        @media #{$xs} {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            aspect-ratio: auto;
+        }
+    }
+
+    // 108 / 112 bold, caps, flush right and 20 down: TOURTRIP in a faint grey under the photos, GALLERY black
+    &-word {
+        position: absolute;
+        top: 3.49%;
+        right: 0;
+        font-family: var(--tt-font-2);
+        font-size: 7.714cqw;
+        font-weight: 700;
+        line-height: 1.037;
+        text-transform: uppercase;
+        white-space: nowrap;
+        color: var(--tt-clr-h-1);
+
+        .faint {
+            color: rgb(10 10 10 / 8%);
+        }
+
+        @media #{$xs} {
+            position: static;
+            grid-column: 1 / -1;
+            margin-bottom: 12px;
+            font-size: 11cqw;
+            text-align: center;
+            white-space: normal;
+        }
+    }
+
+    // two pictures stacked in a tile; the alt one is faded over the first by main.js
+    &-pic {
+        position: absolute;
+        inset: 0;
+
+        &.is-alt {
+            opacity: 0;
+        }
+    }
+
+    // 16 radius; the picture is cut by it
+    &-item {
+        position: absolute;
+        border-radius: 16px;
+        transition: transform 0.5s cubic-bezier(0.33, 1, 0.68, 1);
+
+        &:hover {
+            transform: translateY(-6px);
+        }
+
+        // the placed collage, from 768 up
+        @media (min-width: 768px) {
+
+            &.is-1 {
+                top: 0.175%;
+                left: 0%;
+                width: 20.857%;
+                height: 69.11%;
+            }
+
+            &.is-2 {
+                top: 0%;
+                left: 22.286%;
+                width: 12.857%;
+                height: 34.904%;
+            }
+
+            &.is-3 {
+                top: 34.38%;
+                left: 36.571%;
+                width: 12.857%;
+                height: 34.904%;
+            }
+
+            &.is-4 {
+                top: 72.775%;
+                left: 22.286%;
+                width: 27.143%;
+                height: 27.225%;
+            }
+
+            &.is-5 {
+                top: 30.89%;
+                left: 50.857%;
+                width: 20.857%;
+                height: 69.11%;
+            }
+
+            &.is-6 {
+                top: 30.89%;
+                left: 73.143%;
+                width: 12.857%;
+                height: 34.206%;
+            }
+
+            &.is-7 {
+                top: 30.89%;
+                left: 87.429%;
+                width: 12.571%;
+                height: 34.206%;
+            }
+
+            &.is-8 {
+                top: 68.586%;
+                left: 73.143%;
+                width: 26.857%;
+                height: 31.414%;
+            }
+        }
+
+        @media #{$md,$sm} {
+            border-radius: 10px;
+        }
+
+        // under 576 the collage is two columns; the wide pieces take both
+        @media #{$xs} {
+            position: relative;
+            top: auto;
+            left: auto;
+            width: auto;
+            height: auto;
+            border-radius: 12px;
+            aspect-ratio: 4 / 5;
+
+            &.is-4,
+            &.is-8 {
+                grid-column: 1 / -1;
+                aspect-ratio: 16 / 8;
+            }
+        }
+    }
+}
+/*
+    tt-gallery-2-end
+*/

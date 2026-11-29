@@ -1,0 +1,244 @@
+@use '../abstracts/variables' as *;
+
+
+/*
+    tt-offer-2-start
+*/
+.tt-offer-2 {
+    // 1920 design: a 1600 x 440 card with 160 at the sides; the pricing section starts 142 up behind its foot (see price-2)
+    &-area {
+        position: relative;
+        z-index: 2;
+        background: #fff;
+    }
+
+    // from 1400 the art keeps the 1600 x 440 ratio and every piece is placed in % of the box; under it only the text stays
+    &-box {
+        position: relative;
+        width: min(100% - 48px, 1600px);
+        margin: 0 auto;
+        padding: 72px 24px;
+        border-radius: 20px;
+        background: #0A0A0A;
+
+        // the faint rays: white at 4% fanning from the top middle
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: repeating-conic-gradient(from 0deg at 47% 25%, rgb(255 255 255 / 4%) 0 0.5deg, transparent 0.5deg 2deg);
+            -webkit-mask-image: radial-gradient(circle at 47% 25%, #000, transparent 72%);
+            mask-image: radial-gradient(circle at 47% 25%, #000, transparent 72%);
+            pointer-events: none;
+        }
+
+        @media (min-width: 1400px) {
+            aspect-ratio: 1600 / 440;
+            padding: 0;
+        }
+
+        @media #{$xs} {
+            width: min(100% - 32px, 1600px);
+            padding: 56px 20px;
+        }
+    }
+
+    &-art {
+        display: none;
+
+        @media (min-width: 1400px) {
+            position: absolute;
+            inset: 0;
+            display: block;
+            pointer-events: none;
+        }
+    }
+
+    &-blob {
+        position: absolute;
+        top: 0;
+        height: 100%;
+
+        &.is-left {
+            left: 0;
+            width: 31.69%;
+        }
+
+        &.is-right {
+            right: 0;
+            width: 38.06%;
+        }
+    }
+
+    // the camera, the hat and the pin at 32%
+    &-icon {
+        position: absolute;
+        opacity: 0.32;
+
+        &.is-camera {
+            top: 11.59%;
+            left: 74.25%;
+            width: 6.06%;
+            aspect-ratio: 97 / 77;
+        }
+
+        &.is-hat {
+            top: 1.59%;
+            left: 94.94%;
+            width: 5.06%;
+            aspect-ratio: 81 / 44;
+        }
+
+        &.is-pin {
+            top: 80.91%;
+            left: 92.56%;
+            width: 3.25%;
+            aspect-ratio: 53 / 84;
+        }
+    }
+
+    // 133 x 85 from the top-left corner: the dashes rise from the left edge to the top edge
+    &-dash {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 8.3125%;
+        aspect-ratio: 133 / 85;
+    }
+
+    // 151 x 245 turned 42.5, its centre at 27 / 450
+    &-ellipse {
+        position: absolute;
+        top: 74.5%;
+        left: -3%;
+        width: 9.44%;
+        height: 55.68%;
+        border-radius: 50%;
+        background: #fff;
+        transform: rotate(-42.47deg);
+    }
+
+    &-bag {
+        position: absolute;
+        top: 10.45%;
+        left: 2%;
+        width: 15.375%;
+        aspect-ratio: 246 / 397;
+    }
+
+    // the framed photos: a 6px #F2F4F5 frame outside, a shadow; each turns about its top-left corner
+    &-pic {
+        position: absolute;
+        box-shadow: 0 0 0 6px #F2F4F5, 8px 8px 24px rgb(0 0 0 / 80%);
+        transform-origin: 0 0;
+
+        &.is-1 {
+            top: 14.09%;
+            left: 18.625%;
+            width: 14%;
+            height: 46.82%;
+            transform: rotate(15deg);
+        }
+
+        &.is-2 {
+            top: 73.64%;
+            left: 14.19%;
+            width: 6.125%;
+            height: 20.45%;
+            transform: rotate(-13deg);
+        }
+
+        &.is-3 {
+            top: 70.68%;
+            left: 26.69%;
+            width: 6.125%;
+            height: 20.45%;
+            transform: rotate(14deg);
+        }
+
+        &.is-4 {
+            top: 53.64%;
+            left: 17.875%;
+            width: 8.75%;
+            height: 30.91%;
+        }
+    }
+
+    // 158 x 151 each (the turn is in the picture)
+    &-cloud {
+        position: absolute;
+        width: 9.875%;
+        aspect-ratio: 158 / 151;
+
+        &.is-1 {
+            top: 2.41%;
+            left: 8.25%;
+        }
+
+        &.is-2 {
+            top: 3.32%;
+            left: 13.31%;
+        }
+
+        &.is-3 {
+            top: -8.73%;
+            left: 19.5%;
+        }
+    }
+
+    // 484 x 642 from the top of the card; the card cuts it
+    &-man {
+        position: absolute;
+        top: 0;
+        left: 68.125%;
+        width: 30.25%;
+        aspect-ratio: 484 / 642;
+    }
+
+    &-sticker {
+        position: absolute;
+        top: 58.18%;
+        left: 62.06%;
+        width: 15.19%;
+        aspect-ratio: 243 / 148;
+    }
+
+    // 554 wide, in the middle of the card: the script line, the title 12 under it, the text 16, the button 32
+    &-content {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+
+        @media (min-width: 1400px) {
+            position: absolute;
+            inset: 0;
+        }
+    }
+
+    &-title {
+        max-width: 473px;
+        margin-top: 12px;
+    }
+
+    &-text {
+        max-width: 554px;
+        margin-top: 16px;
+        opacity: 0.8;
+    }
+
+    // the ring is white on the dark card
+    &-btn {
+        margin-top: 32px;
+
+        .icon {
+            background: #fff;
+        }
+    }
+}
+/*
+    tt-offer-2-end
+*/

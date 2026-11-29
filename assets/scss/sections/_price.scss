@@ -1,0 +1,429 @@
+@use '../abstracts/variables' as *;
+
+
+/*
+    tt-price-2-start
+*/
+.tt-price-2 {
+    // 1920 design, 1577 high: it starts 142 behind the offer card (--lap), the head is 274 down (the card 142, then 132), the cards 535 (670 high), the cta 1221 (224 high), 132 below
+    &-area {
+        --lap: min(142px, 7.4vw);
+        --gap: 132px;
+        position: relative;
+        margin-top: calc(var(--lap) * -1);
+        padding: calc(var(--lap) + var(--gap)) 0 var(--gap);
+        background: #fff;
+
+        @media #{$xxl} {
+            --gap: 120px;
+        }
+
+        @media #{$xl} {
+            --gap: 108px;
+        }
+
+        @media #{$lg} {
+            --gap: 96px;
+        }
+
+        @media #{$md} {
+            --gap: 80px;
+        }
+
+        @media #{$sm} {
+            --gap: 72px;
+        }
+
+        @media #{$xs} {
+            --gap: 64px;
+        }
+    }
+
+    // the beige body: a wave on top (1920 x 100), the fill, a wave at the foot (1920 x 105); the waves scale with the width
+    &-bg {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        pointer-events: none;
+    }
+
+    &-bg-top,
+    &-bg-bottom {
+        display: block;
+        flex: none;
+        width: 100%;
+        background-size: 100% 100%;
+        background-repeat: no-repeat;
+    }
+
+    &-bg-top {
+        aspect-ratio: 1920 / 100;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 100' preserveAspectRatio='none'%3E%3Cpath d='M0 84C86.8 63.4 299.9 4.6 556.7.4 984.6-6.6 978.1 39.3 1370.3 74.7 1643.6 99.3 1823.7 58.3 1920 43.7V100H0Z' fill='%23FFF8ED'/%3E%3C/svg%3E");
+    }
+
+    &-bg-bottom {
+        aspect-ratio: 1920 / 105;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 1470 1920 105' preserveAspectRatio='none'%3E%3Cpath d='M0 1470H1920V1490.3C1833.2 1510.9 1620.1 1569.7 1363.3 1573.9 935.4 1580.9 941.9 1535 549.7 1499.7 276.4 1475 96.3 1516 0 1530.6Z' fill='%23FFF8ED'/%3E%3C/svg%3E");
+    }
+
+    &-bg-fill {
+        display: block;
+        flex: 1;
+        margin: -1px 0;
+        background: #FFF8ED;
+    }
+
+    // the landmarks: 1920 x 1575 from the top-left corner, only a trace of them over the beige
+    &-landmarks {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        aspect-ratio: 1920 / 1575;
+        mix-blend-mode: luminosity;
+        pointer-events: none;
+    }
+
+    &-wrap {
+        position: relative;
+        z-index: 1;
+    }
+
+    &-head {
+        max-width: 784px;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    // the script line is a block, so it takes its 24px and not a 28px line box
+    &-head .tt-subtitle-1 {
+        display: block;
+    }
+
+    &-title {
+        margin-top: 12px;
+    }
+
+    &-text {
+        margin-top: 20px;
+    }
+
+    // three 400 x 670 cards, 12 apart (1224 in all)
+    &-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        max-width: 1224px;
+        margin: 40px auto 0;
+
+        @media #{$md,$sm,$xs} {
+            grid-template-columns: minmax(0, 480px);
+            justify-content: center;
+            gap: 16px;
+        }
+
+        @media #{$xs} {
+            margin-top: 32px;
+        }
+    }
+
+    // a 6px frame inside the 400 x 670 (beige on the white cards, white on the black one), the content 40 in
+    &-card {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        padding: 34px;
+        border: 6px solid #F6EFE6;
+        border-radius: 20px;
+        background: #fff;
+        color: var(--tt-clr-h-1);
+
+        @media #{$xl} {
+            padding: 26px;
+        }
+
+        @media #{$lg} {
+            padding: 20px;
+        }
+
+        @media #{$xs} {
+            padding: 26px 22px;
+        }
+
+        &.is-featured {
+            border-color: #fff;
+            background: #0A0A0A;
+            color: #fff;
+        }
+    }
+
+    &-icon {
+        width: 48px;
+        height: 48px;
+    }
+
+    &-name {
+        margin-top: 16px;
+        font-weight: 400;
+        letter-spacing: -1px;
+        color: inherit;
+    }
+
+    &-desc {
+        margin-top: 12px;
+        color: var(--tt-clr-p-1);
+
+        .is-featured & {
+            color: rgb(255 255 255 / 80%);
+        }
+    }
+
+    // a dashed line over and under the list, 24 round it
+    &-list {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin-top: 24px;
+        padding: 24px 0;
+        border-top: 1px dashed rgb(10 10 10 / 24%);
+        border-bottom: 1px dashed rgb(10 10 10 / 24%);
+
+        .is-featured & {
+            border-color: rgb(255 255 255 / 24%);
+        }
+    }
+
+    &-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    // the plane is a mask, 48% of the text colour
+    &-bullet {
+        display: block;
+        flex: none;
+        width: 20px;
+        height: 20px;
+        background: currentcolor;
+        opacity: 0.48;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+    }
+
+    &-feature {
+        font-family: var(--tt-font-2);
+        font-size: 16px;
+        line-height: 24px;
+    }
+
+    // $199 at 44 (the dollar sign lighter), "/ Per Person" 16 grey
+    &-price {
+        margin: 24px 0 0;
+        font-size: 0;
+        line-height: 44px;
+
+        .amount {
+            font-family: var(--tt-font-2);
+            font-size: 44px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+
+            @media #{$lg} {
+                font-size: 40px;
+            }
+
+            @media #{$xs} {
+                font-size: 38px;
+            }
+        }
+
+        .cur {
+            font-weight: 300;
+        }
+
+        .per {
+            margin-left: 8px;
+            font-family: var(--tt-font-1);
+            font-size: 16px;
+            color: rgb(10 10 10 / 48%);
+
+            .is-featured & {
+                color: rgb(255 255 255 / 48%);
+            }
+        }
+    }
+
+    // 320 x 48: the pill is black, the 124 x 40 plate with the chevrons sits in its left, the text centres in the rest; the black card has it blue
+    &-btn {
+        display: flex;
+        align-items: center;
+        gap: 0;
+        height: 48px;
+        margin-top: 24px;
+        padding: 4px;
+        border-radius: 100px;
+        background: #0A0A0A;
+        color: #fff;
+        transition: var(--tt-cube-1);
+
+        .arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: none;
+            width: 38.75%;
+            height: 40px;
+            border-radius: 100px;
+            background: #fff;
+            color: #0A0A0A;
+        }
+
+        .arrow-ico {
+            display: block;
+            width: 27px;
+            height: 12px;
+            background: currentcolor;
+            -webkit-mask-size: contain;
+            mask-size: contain;
+            -webkit-mask-repeat: no-repeat;
+            mask-repeat: no-repeat;
+            -webkit-mask-position: center;
+            mask-position: center;
+            transition: transform 0.4s cubic-bezier(0.18, 0.82, 0.41, 1);
+        }
+
+        .text {
+            flex: 1;
+            text-align: center;
+            font-family: var(--tt-font-2);
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 26px;
+        }
+
+        &:hover {
+            background: var(--tt-clr-sd-1);
+            color: #fff;
+
+            .arrow-ico {
+                transform: translateX(6px);
+            }
+        }
+
+        .is-featured & {
+            background: var(--tt-clr-sd-1);
+
+            .arrow {
+                background: #0A0A0A;
+                color: #fff;
+            }
+
+            &:hover {
+                background: #fff;
+                color: #0A0A0A;
+
+                .arrow {
+                    background: var(--tt-clr-sd-1);
+                    color: #fff;
+                }
+            }
+        }
+    }
+
+    // 1224 wide, 16 under the cards: the photo 604 x 224 and the box of the same size, 16 apart
+    &-cta {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        max-width: 1224px;
+        margin: 16px auto 0;
+
+        @media #{$lg,$md,$sm,$xs} {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    &-video {
+        min-height: 224px;
+        border-radius: 20px;
+
+        @media #{$lg,$md,$sm,$xs} {
+            aspect-ratio: 604 / 224;
+            min-height: 0;
+        }
+    }
+
+    // a 6px white frame on a glass of the beige at 16%, the content 36 in
+    &-cta-box {
+        padding: 30px;
+        border: 6px solid #fff;
+        border-radius: 20px;
+        background: rgb(255 248 237 / 16%);
+        backdrop-filter: blur(20px);
+
+        @media #{$xs} {
+            padding: 22px 18px;
+        }
+    }
+
+    &-cta-title {
+        letter-spacing: -0.01em;
+    }
+
+    &-cta-text {
+        margin-top: 12px;
+    }
+
+    &-cta-btns {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 24px;
+    }
+
+    &-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 40px;
+        padding: 0 20px;
+        border: 1px solid transparent;
+        border-radius: 100px;
+        font-family: var(--tt-font-2);
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 1.625;
+        white-space: nowrap;
+        transition: var(--tt-cube-1);
+
+        &.is-dark {
+            background: #0A0A0A;
+            color: #fff;
+
+            &:hover {
+                background: var(--tt-clr-sd-1);
+            }
+        }
+
+        &.is-light {
+            border-color: rgb(10 10 10 / 12%);
+            background: #F6EFE6;
+            color: var(--tt-clr-p-1);
+
+            &:hover {
+                border-color: #0A0A0A;
+                background: #0A0A0A;
+                color: #fff;
+            }
+        }
+    }
+}
+/*
+    tt-price-2-end
+*/

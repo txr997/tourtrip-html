@@ -22,6 +22,9 @@
 @use './sections/hero';
 @use './sections/destination';
 @use './sections/about';
+@use './sections/offer';
+@use './sections/price';
+@use './sections/exp';
 @use './sections/tour';
 @use './sections/choose';
 @use './sections/cat';
@@ -29,6 +32,8 @@
 @use './sections/step';
 @use './sections/package';
 @use './sections/testimonial';
+@use './sections/faq';
+@use './sections/gallery';
 @use './sections/blog';
 @use './sections/cta';
 @use './sections/footer';

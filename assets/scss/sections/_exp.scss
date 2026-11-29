@@ -1,0 +1,214 @@
+@use '../abstracts/variables' as *;
+
+
+/*
+    tt-exp-2-start
+*/
+.tt-exp-2 {
+    // 1920 design, 990 high: 132 on top, the head 166, 48, the cards 512 high, 132 below
+    &-area {
+        padding: 132px 0;
+        background: #fff;
+
+        @media #{$xxl} {
+            padding: 120px 0;
+        }
+
+        @media #{$xl} {
+            padding: 108px 0;
+        }
+
+        @media #{$lg} {
+            padding: 96px 0;
+        }
+
+        @media #{$md} {
+            padding: 80px 0;
+        }
+
+        @media #{$xs} {
+            padding: 64px 0;
+        }
+    }
+
+    &-head {
+        max-width: 842px;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    // the script line is a block, so it takes its 24px and not a 28px line box
+    &-head .tt-subtitle-1 {
+        display: block;
+    }
+
+    &-title {
+        margin-top: 12px;
+        letter-spacing: -1px;
+    }
+
+    &-text {
+        margin-top: 20px;
+    }
+
+    // 445 | 454 | 445 with 28 between (1400); under 1200 the picture goes over the two cards, under 992 everything is one column
+    &-grid {
+        display: grid;
+        grid-template-columns: 445fr 454fr 445fr;
+        gap: 28px;
+        margin-top: 48px;
+
+        @media #{$xl} {
+            gap: 20px;
+        }
+
+        @media #{$lg} {
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        @media #{$md,$sm,$xs} {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        @media #{$xs} {
+            margin-top: 32px;
+        }
+    }
+
+    &-photos {
+        position: relative;
+        border-radius: 12px;
+        box-shadow: 0 0 28px rgb(3 3 3 / 8%);
+
+        @media #{$lg,$md,$sm,$xs} {
+            order: -1;
+            aspect-ratio: 16 / 9;
+        }
+
+        @media #{$lg} {
+            grid-column: 1 / -1;
+        }
+
+        @media #{$xs} {
+            aspect-ratio: 4 / 3;
+        }
+    }
+
+    // the pictures lie on each other and the active one shows
+    &-pic {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transition: opacity 0.7s ease;
+
+        &.is-active {
+            opacity: 1;
+        }
+    }
+
+    // 445 x 512, a 12 radius, the content 36 in
+    &-card {
+        padding: 36px;
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: 0 0 28px rgb(3 3 3 / 8%);
+
+        @media #{$xl} {
+            padding: 28px;
+        }
+
+        @media #{$xs} {
+            padding: 24px 20px;
+        }
+    }
+
+    &-card-title {
+        letter-spacing: -0.01em;
+    }
+
+    // 28 under the title; the three tours are 28 from the dashed lines between them
+    &-list {
+        margin-top: 28px;
+    }
+
+    &-li {
+        padding: 28px 0;
+        border-bottom: 1px dashed rgb(10 10 10 / 16%);
+
+        &:first-child {
+            padding-top: 0;
+        }
+
+        &:last-child {
+            padding-bottom: 0;
+            border-bottom: 0;
+        }
+    }
+
+    &-item {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+
+        @media #{$xl} {
+            gap: 16px;
+        }
+
+        &:hover .tt-exp-2-name,
+        &:focus-visible .tt-exp-2-name {
+            color: var(--tt-clr-sd-1);
+        }
+    }
+
+    // 115 x 90, a 6 radius
+    &-thumb {
+        display: block;
+        flex: none;
+        width: 115px;
+        height: 90px;
+        border-radius: 6px;
+
+        @media #{$xl} {
+            width: 96px;
+            height: 76px;
+        }
+
+        @media #{$xs} {
+            width: 96px;
+            height: 76px;
+        }
+    }
+
+    &-info {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        min-width: 0;
+    }
+
+    &-name {
+        font-family: var(--tt-font-2);
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 24px;
+        color: var(--tt-clr-h-1);
+        transition: var(--tt-cube-1);
+    }
+
+    &-from {
+        font-family: var(--tt-font-1);
+        font-size: 16px;
+        line-height: 24px;
+        color: var(--tt-clr-p-1);
+
+        .price {
+            font-weight: 600;
+            color: var(--tt-clr-pr-1);
+        }
+    }
+}
+/*
+    tt-exp-2-end
+*/

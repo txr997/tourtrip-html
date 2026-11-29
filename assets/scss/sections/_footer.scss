@@ -488,3 +488,392 @@ $narrow: "(max-width: 575px)";
 /*
     tt-foot-1-end
 */
+
+
+/*
+    tt-foot-2-start
+*/
+.tt-foot-2 {
+    // 1920 design, 1181 high: 132 on top, the columns 284, 635 of photo, the big word 130 at the foot
+    &-area {
+        position: relative;
+        padding: 132px 0 0;
+        background: var(--tt-clr-h-1);
+
+        @media #{$xxxl} {
+            padding-top: 120px;
+        }
+
+        @media #{$xxl} {
+            padding-top: 100px;
+        }
+
+        @media #{$xl} {
+            padding-top: 90px;
+        }
+
+        @media #{$lg} {
+            padding-top: 80px;
+        }
+
+        @media #{$md} {
+            padding-top: 64px;
+        }
+
+        @media #{$xs} {
+            padding-top: 56px;
+        }
+    }
+
+    // the photo is 834 high from 347 down: the top 311 goes from dark to clear (80% in the middle), the last 154 darkens to 75%
+    &-bg {
+        position: absolute;
+        top: 29.4%;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        background-position: center bottom;
+        background-size: cover;
+        background-repeat: no-repeat;
+        pointer-events: none;
+
+        &::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            left: 0;
+            height: 37.3%;
+            background: linear-gradient(to bottom, #0a0a0a 0%, rgb(10 10 10 / 80%) 49.13%, rgb(10 10 10 / 0%) 100%);
+        }
+
+        &::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            height: 18.47%;
+            background: linear-gradient(to bottom, rgb(10 10 10 / 0%), rgb(10 10 10 / 75.5%));
+        }
+
+        @media #{$md} {
+            top: auto;
+            height: 640px;
+        }
+
+        @media #{$xs} {
+            top: auto;
+            height: 520px;
+        }
+    }
+
+    &-wrap {
+        position: relative;
+    }
+
+    // the brand 465, 141 apart, then the three columns 794
+    &-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 48px 141px;
+
+        @media #{$xxl} {
+            gap: 48px 80px;
+        }
+
+        @media #{$xl} {
+            gap: 48px;
+        }
+
+        @media #{$lg,$md,$xs} {
+            flex-direction: column;
+            gap: 48px;
+        }
+    }
+
+    &-brand {
+        flex: none;
+        width: 465px;
+
+        @media #{$xxl} {
+            width: 380px;
+        }
+
+        @media #{$xl} {
+            width: 320px;
+        }
+
+        @media #{$lg,$md,$xs} {
+            width: auto;
+            max-width: 560px;
+        }
+    }
+
+    // 209 x 60
+    &-logo {
+        display: block;
+        width: 209px;
+        height: 60px;
+    }
+
+    &-text {
+        margin-top: 32px;
+        color: rgb(255 255 255 / 80%);
+
+        @media #{$xs} {
+            margin-top: 24px;
+        }
+    }
+
+    &-social {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin-top: 32px;
+
+        @media #{$xs} {
+            margin-top: 24px;
+        }
+    }
+
+    // 48 round on #222; the active one is blue with a glow
+    &-social-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: #222;
+        font-size: 14px;
+        line-height: 1;
+        color: #fff;
+        transition: var(--tt-cube-1);
+
+        &:hover,
+        &.is-active {
+            background: var(--tt-clr-sd-1);
+            box-shadow: 2px 4px 9px var(--tt-clr-sd-1);
+            color: #fff;
+        }
+    }
+
+    // links 155, destinations 134, contact 265: 120 apart
+    &-page {
+        display: flex;
+        gap: 40px 120px;
+
+        @media #{$xxl} {
+            gap: 40px 80px;
+        }
+
+        @media #{$xl} {
+            gap: 40px 48px;
+        }
+
+        @media #{$lg} {
+            gap: 40px 80px;
+        }
+
+        @media #{$md} {
+            flex-wrap: wrap;
+            gap: 40px 56px;
+        }
+
+        @media #{$xs} {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 40px 24px;
+        }
+
+        @media #{$narrow} {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    &-col {
+        flex: none;
+
+        @media #{$xs} {
+            min-width: 0;
+        }
+    }
+
+    &-list {
+        display: grid;
+        gap: 12px;
+        margin-top: 24px;
+    }
+
+    // a 6px dot, white at 32%, 8 before the text
+    &-link {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: rgb(255 255 255 / 80%);
+        transition: var(--tt-cube-1);
+
+        &::before {
+            content: "";
+            flex: none;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgb(255 255 255 / 32%);
+            transition: var(--tt-cube-1);
+        }
+
+        &:hover,
+        &.is-active {
+            color: var(--tt-clr-pr-1);
+
+            &::before {
+                background: var(--tt-clr-pr-1);
+            }
+        }
+    }
+
+    &-contact {
+        flex: none;
+        width: 265px;
+
+        @media #{$xl} {
+            width: 240px;
+        }
+
+        @media #{$xs} {
+            grid-column: 1 / -1;
+            width: auto;
+        }
+    }
+
+    // the rows start 17 under the title; 70 / 44 / 43 from row to row
+    &-info {
+        display: grid;
+        gap: 14px;
+        margin-top: 17px;
+    }
+
+    &-info-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        color: rgb(255 255 255 / 80%);
+
+        &:nth-child(3) {
+            margin-top: 2px;
+        }
+
+        &:nth-child(4) {
+            margin-top: 1px;
+        }
+
+        a {
+            color: inherit;
+            transition: var(--tt-cube-1);
+
+            &:hover {
+                color: var(--tt-clr-pr-1);
+            }
+        }
+    }
+
+    // 16px blue line icon, level with the first line of the text
+    &-info-icon {
+        flex: none;
+        margin-top: 6px;
+        color: var(--tt-clr-sd-1);
+    }
+
+    &-off {
+        color: var(--tt-clr-pr-1);
+    }
+
+    // the big word on the left, the payments and the copyright on the right, both flush with the foot
+    &-down {
+        display: flex;
+        align-items: flex-start;
+        gap: 56px;
+        margin-top: min(33.07vw, 635px);
+
+        @media #{$xl,$lg} {
+            gap: 40px;
+        }
+
+        @media #{$md,$xs} {
+            flex-direction: column;
+            gap: 32px;
+            margin-top: 260px;
+        }
+
+        @media #{$xs} {
+            margin-top: 200px;
+        }
+    }
+
+    // white: sharp on top, a blur (28 in the design) growing to the foot; two copies, each with its own mask
+    &-word {
+        position: relative;
+        flex: none;
+        top: -0.0389em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        letter-spacing: -1px;
+        color: #fff;
+
+        .sharp {
+            display: block;
+            -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 80%);
+            mask-image: linear-gradient(to bottom, #000 40%, transparent 80%);
+        }
+
+        .blur {
+            position: absolute;
+            inset: 0;
+            filter: blur(14px);
+            -webkit-mask-image: linear-gradient(to bottom, transparent 35%, #000 80%);
+            mask-image: linear-gradient(to bottom, transparent 35%, #000 80%);
+        }
+
+        @media #{$xs} {
+            letter-spacing: -0.5px;
+
+            .blur {
+                filter: blur(8px);
+            }
+        }
+    }
+
+    &-end {
+        display: grid;
+        gap: 24px;
+        flex: 0 1 447px;
+        min-width: 0;
+
+        @media #{$md,$xs} {
+            flex: none;
+            width: 100%;
+            max-width: 447px;
+            padding-bottom: 32px;
+        }
+    }
+
+    // 328 x 28, the six cards in one picture
+    &-pay {
+        width: 328px;
+        max-width: 100%;
+        height: 28px;
+    }
+
+    &-copy {
+        color: rgb(255 255 255 / 60%);
+    }
+
+    &-copy-name {
+        color: #fff;
+    }
+}
+/*
+    tt-foot-2-end
+*/

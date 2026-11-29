@@ -869,6 +869,270 @@ function ttPackage1Slider() {
 
 
 /*
+	testi-2 — a stack of cards: the front one is dragged (past 3vw it goes to the back), the arrows step, autoplay 5s, paused under the pointer
+*/
+function ttTesti2Slider() {
+
+	var slider = document.querySelector(".tt-testi-2-slider");
+	if (!slider) return;
+
+	var slides = slider.querySelectorAll(".tt-testi-2-slide");
+	var total = slides.length;
+	var cur = 0;
+	var locked = false;
+	var hover = false;
+	var drag = null;
+	var timer = null;
+
+	function clamp(v, min, max) { return Math.min(Math.max(v, min), max); }
+
+	// data-pos: 0 front, 1-3 behind, 4 hidden
+	function place() {
+		slides.forEach(function (slide, i) {
+			var pos = (i - cur + total) % total;
+			slide.setAttribute("data-pos", Math.min(pos, 4));
+			slide.setAttribute("aria-hidden", pos === 0 ? "false" : "true");
+		});
+	}
+
+	function play() {
+		clearInterval(timer);
+		if (prefersReducedMotion()) return;
+		timer = setInterval(function () { if (!hover && !drag) fling(1); }, 5000);
+	}
+
+	function go(step) {
+		if (locked) return;
+		locked = true;
+		cur = (cur + step + total) % total;
+		place();
+		play();
+		setTimeout(function () { locked = false; }, 600);
+	}
+
+	// x, y in vw: the card moves and tilts with them
+	function tilt(x, y) {
+		var ry = clamp(0.8 * x, -35, 35);
+		var rx = clamp(-0.8 * y, -25, 25);
+		var rz = clamp(0.2 * x, -15, 15);
+		return "translate3d(" + x + "vw, " + y + "vw, 0) rotateX(" + rx + "deg) rotateY(" + ry + "deg) rotateZ(" + rz + "deg) scale(1.02)";
+	}
+
+	function release(slide) {
+		slide.style.transform = "";
+		slide.style.transition = "";
+	}
+
+	slider.addEventListener("mouseenter", function () { hover = true; slider.classList.add("is-hover"); });
+	slider.addEventListener("mouseleave", function () { hover = false; slider.classList.remove("is-hover"); });
+
+	slider.addEventListener("pointerdown", function (e) {
+		var slide = e.target.closest(".tt-testi-2-slide");
+		if (locked || !slide || slide.getAttribute("data-pos") !== "0") return;
+		drag = { slide: slide, x: e.clientX, y: e.clientY, vx: 0, vy: 0 };
+		slide.style.transition = "none";
+		slider.classList.add("is-drag");
+		try { slide.setPointerCapture(e.pointerId); } catch (err) { /* the pointer is gone */ }
+	});
+
+	// the card follows the pointer (in vw, 25 across, 18 up and down) and tilts with it
+	slider.addEventListener("pointermove", function (e) {
+		if (!drag) return;
+		var k = 100 / window.innerWidth;
+		drag.vx = clamp((e.clientX - drag.x) * k, -25, 25);
+		drag.vy = clamp((e.clientY - drag.y) * k, -18, 18);
+		drag.slide.style.transform = tilt(drag.vx, drag.vy);
+	});
+
+	// the arrows and autoplay throw the front card out the way a drag does (14vw to the side), then it goes to the back
+	function fling(step) {
+		if (locked || drag) return;
+		var slide = slider.querySelector('.tt-testi-2-slide[data-pos="0"]');
+		locked = true;
+		slide.style.transition = "transform 0.35s cubic-bezier(0.25, 1, 0.5, 1)";
+		slide.style.transform = tilt(step > 0 ? -14 : 14, -3);
+		setTimeout(function () {
+			release(slide);
+			locked = false;
+			go(step);
+		}, 350);
+	}
+
+	function end() {
+		if (!drag) return;
+		var moved = Math.sqrt(drag.vx * drag.vx + drag.vy * drag.vy) > 3;
+		release(drag.slide);
+		drag = null;
+		slider.classList.remove("is-drag");
+		if (moved) go(1);
+	}
+	slider.addEventListener("dragstart", function (e) { e.preventDefault(); });
+	slider.addEventListener("pointerup", end);
+	slider.addEventListener("pointercancel", end);
+
+	document.querySelector(".tt-testi-2-prev").addEventListener("click", function () { fling(-1); });
+	document.querySelector(".tt-testi-2-next").addEventListener("click", function () { fling(1); });
+
+	place();
+	play();
+}
+
+
+/*
+	faq-2 — one answer open at a time, a click on the open one closes it
+*/
+function ttFaq2Accordion() {
+
+	var items = document.querySelectorAll(".tt-faq-2-item");
+	if (!items.length) return;
+
+	items.forEach(function (item) {
+		var head = item.querySelector(".tt-faq-2-head");
+		head.addEventListener("click", function () {
+			var open = !item.classList.contains("is-open");
+			items.forEach(function (other) {
+				var on = other === item && open;
+				other.classList.toggle("is-open", on);
+				other.querySelector(".tt-faq-2-head").setAttribute("aria-expanded", on ? "true" : "false");
+			});
+		});
+	});
+}
+
+
+/*
+	gallery-2 — each tile crossfades to its partner picture one after another (0.5s, 0.3s apart), holds 1s, then back; loops
+*/
+function ttGallery2Swap() {
+
+	var area = document.querySelector(".tt-gallery-2-area");
+	if (!area || typeof gsap === "undefined") return;
+
+	var alts = area.querySelectorAll(".tt-gallery-2-pic.is-alt");
+	if (!alts.length) return;
+
+	var tl = gsap.timeline({ repeat: -1, paused: true });
+	tl.to(alts, { opacity: 1, duration: 0.5, ease: "none", stagger: 0.3 }, 1);
+	tl.to(alts, { opacity: 0, duration: 0.5, ease: "none", stagger: 0.3 }, ">+=1");
+
+	// runs only while the section is on screen
+	if (typeof ScrollTrigger !== "undefined") {
+		ScrollTrigger.create({
+			trigger: area,
+			start: "top bottom",
+			end: "bottom top",
+			onToggle: function (self) { self.isActive ? tl.play() : tl.pause(); }
+		});
+	} else {
+		tl.play();
+	}
+}
+
+
+/*
+	package-2 — the tabs show the cards of one category (data-cat holds one or more)
+*/
+function ttPackage2Filter() {
+
+	var area = document.querySelector(".tt-package-2-area");
+	if (!area) return;
+
+	var tabs = area.querySelectorAll(".tt-package-2-tab");
+	var cols = area.querySelectorAll(".tt-package-2-col");
+
+	tabs.forEach(function (tab) {
+		tab.addEventListener("click", function () {
+			var key = tab.getAttribute("data-filter");
+
+			tabs.forEach(function (t) {
+				var on = t === tab;
+				t.classList.toggle("is-active", on);
+				t.setAttribute("aria-pressed", on ? "true" : "false");
+			});
+
+			cols.forEach(function (col) {
+				var show = key === "all" || col.getAttribute("data-cat").split(" ").indexOf(key) > -1;
+				col.classList.toggle("is-hide", !show);
+				// restarts the fade-in of the shown ones
+				if (show) {
+					col.classList.remove("is-in");
+					void col.offsetWidth;
+					col.classList.add("is-in");
+				}
+			});
+		});
+	});
+}
+
+
+/*
+	about-2 — the stat numbers count up once when they come into view
+*/
+function ttAbout2Counters() {
+
+	var nums = document.querySelectorAll(".tt-about-2-stats [data-count]");
+	if (!nums.length || prefersReducedMotion()) return;
+
+	nums.forEach(function (el) {
+		var to = parseInt(el.getAttribute("data-count"), 10);
+		var state = { n: 0 };
+		el.textContent = "0";
+
+		ScrollTrigger.create({
+			trigger: el,
+			start: "top 90%",
+			once: true,
+			onEnter: function () {
+				gsap.to(state, {
+					n: to,
+					duration: 2,
+					ease: "power2.out",
+					onUpdate: function () { el.textContent = Math.round(state.n); }
+				});
+			}
+		});
+	});
+}
+
+
+/*
+	exp-2 — the middle picture changes every 4s; a tour under the pointer shows its own picture
+*/
+function ttExp2Photos() {
+
+	var area = document.querySelector(".tt-exp-2-area");
+	var pics = area ? area.querySelectorAll(".tt-exp-2-pic") : [];
+	if (!pics.length) return;
+
+	var now = 0;
+	var timer = null;
+
+	function show(i) {
+		now = (i + pics.length) % pics.length;
+		pics.forEach(function (pic, n) { pic.classList.toggle("is-active", n === now); });
+	}
+
+	function play() {
+		if (prefersReducedMotion()) return;
+		clearInterval(timer);
+		timer = setInterval(function () { show(now + 1); }, 4000);
+	}
+
+	area.querySelectorAll(".tt-exp-2-item").forEach(function (item) {
+		var i = parseInt(item.getAttribute("data-img"), 10) - 1;
+		["mouseenter", "focus"].forEach(function (ev) {
+			item.addEventListener(ev, function () { clearInterval(timer); show(i); });
+		});
+		["mouseleave", "blur"].forEach(function (ev) {
+			item.addEventListener(ev, play);
+		});
+	});
+
+	play();
+}
+
+
+/*
 	cta-1 — on scroll: the video settles from a zoom, the title lines rise, the plane picture lands, then the text and the form come in
 */
 function ttCta1Intro() {
@@ -2381,6 +2645,12 @@ ttStep1Pin();
 ttStep1Plane();
 ttStep1Float();
 ttPackage1Slider();
+ttPackage2Filter();
+ttAbout2Counters();
+ttExp2Photos();
+ttTesti2Slider();
+ttFaq2Accordion();
+ttGallery2Swap();
 ttTesti1Marquee();
 ttCta1Intro();
 ttFoot1Intro();
