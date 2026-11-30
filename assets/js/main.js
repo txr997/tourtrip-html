@@ -659,6 +659,118 @@ function ttFaq2Art() {
 
 
 /*
+	about-2 — the three photos start piled up in the middle of their box, small, and spread out to their places when they come into view
+*/
+function ttAbout2Imgs() {
+
+	var media = document.querySelector(".tt-about-2-media");
+	var imgs = media ? media.querySelectorAll(".tt-about-2-img") : [];
+	if (!imgs.length || prefersReducedMotion()) return;
+
+	// the way from each photo to the middle of the box (measured again on every refresh); their places come from the css and are put back by clearProps
+	var toMiddle = function (axis) {
+		return function (i, el) {
+			var m = media.getBoundingClientRect();
+			var r = el.getBoundingClientRect();
+			return axis === "x" ? m.left + m.width / 2 - (r.left + r.width / 2) : m.top + m.height / 2 - (r.top + r.height / 2);
+		};
+	};
+
+	gsap.from(imgs, {
+		x: toMiddle("x"),
+		y: toMiddle("y"),
+		scale: .45,
+		rotation: function (i) { return [-9, 7, -6][i % 3]; },
+		opacity: 0,
+		duration: 1.3,
+		stagger: .12,
+		ease: "back.out(1.4)",
+		clearProps: "transform,opacity",
+		invalidateOnRefresh: true,
+		scrollTrigger: { trigger: media, start: "top 80%", once: true }
+	});
+}
+
+
+/*
+	package-2 cta — the three photos of the fan: the middle one pops in, then the two sides open out from behind it into their 13deg tilt
+*/
+function ttPackage2Fan() {
+
+	var fan = document.querySelector(".tt-package-2-fan");
+	if (!fan || prefersReducedMotion()) return;
+
+	var main = fan.querySelector(".is-main");
+	var left = fan.querySelector(".is-left");
+	var right = fan.querySelector(".is-right");
+
+	// the tilt (rotate -13 / 13) comes from the css and is put back by clearProps; the sides start flat, behind the middle one (31px from it)
+	var open = { rotation: 0, scale: .8, opacity: 0, duration: 1, ease: "back.out(1.6)", clearProps: "transform,opacity" };
+
+	gsap.timeline({ scrollTrigger: { trigger: fan, start: "top 90%", once: true } })
+		.from(main, { scale: .6, y: 12, opacity: 0, duration: .7, ease: "back.out(1.6)", clearProps: "transform,opacity" }, 0)
+		.from(left, Object.assign({ x: 31 }, open), .3)
+		.from(right, Object.assign({ x: -30 }, open), .3);
+}
+
+
+/*
+	about-2 — the 2nd and 4th stat cards start level with the others and drop to their place (the css margin) when the row comes into view
+*/
+function ttAbout2Stats() {
+
+	var stats = document.querySelector(".tt-about-2-stats");
+	var cards = stats ? stats.querySelectorAll(".tt-about-2-stat:nth-child(even)") : [];
+	if (!cards.length || prefersReducedMotion()) return;
+
+	gsap.from(cards, {
+		// back up by their own margin (40px, 0 where the css has no stagger)
+		y: function (i, el) { return -parseFloat(getComputedStyle(el).marginTop) || 0; },
+		duration: 1.1,
+		delay: .35,
+		stagger: .15,
+		ease: "power3.out",
+		clearProps: "transform",
+		invalidateOnRefresh: true,
+		scrollTrigger: { trigger: stats, start: "top 80%", once: true }
+	});
+}
+
+
+/*
+	offer-2 — when the card comes into view: the orange shapes slide in from the sides, the suitcase rises, the photos drop onto it one by one, the clouds drift in,
+	the traveler slides in from the right, the 30% sticker pops, and the text and the button follow (the title is wa_title_fly)
+*/
+function ttOffer2Intro() {
+
+	var area = document.querySelector(".tt-offer-2-area");
+	var box = area && area.querySelector(".tt-offer-2-box");
+	if (!box || prefersReducedMotion()) return;
+
+	var q = function (selector) {
+		return box.querySelectorAll(selector);
+	};
+
+	// the photos turn about their corner by the css (rotate): only position and size are tweened, and the transform is put back by clearProps
+	var clear = "transform,opacity";
+
+	gsap.timeline({ defaults: { ease: "power3.out", clearProps: clear }, scrollTrigger: { trigger: box, start: "top 78%", once: true } })
+		.from(box, { y: 60, opacity: 0, duration: .9 }, 0)
+		.from(q(".tt-offer-2-blob.is-left"), { x: -90, opacity: 0, duration: 1.2 }, .1)
+		.from(q(".tt-offer-2-blob.is-right"), { x: 90, opacity: 0, duration: 1.2 }, .1)
+		.from(q(".tt-offer-2-dash, .tt-offer-2-ellipse, .tt-offer-2-icon"), { opacity: 0, scale: .6, duration: .9, stagger: .1 }, .35)
+		.from(q(".tt-offer-2-bag"), { y: 130, opacity: 0, duration: 1.1, ease: "back.out(1.3)" }, .3)
+		.from(q(".tt-offer-2-pic"), { y: -70, scale: .5, opacity: 0, duration: 1, stagger: .14, ease: "back.out(1.6)" }, .6)
+		.from(q(".tt-offer-2-cloud"), { x: -60, y: 30, opacity: 0, duration: 1.3, stagger: .12 }, .8)
+		.from(q(".tt-offer-2-man"), { x: 130, opacity: 0, duration: 1.3 }, .5)
+		.from(q(".tt-offer-2-sticker"), { scale: .2, rotation: -25, opacity: 0, duration: .9, ease: "back.out(2)" }, 1.3)
+		.from(q(".tt-offer-2-content .tt-subtitle-1"), { clipPath: "inset(0 100% 0 0)", x: -12, duration: .9, ease: "power2.out", clearProps: "clipPath,transform" }, .5)
+		.from(q(".tt-offer-2-text"), { y: 26, opacity: 0, duration: .9 }, 1)
+		.from(q(".tt-offer-2-btn"), { y: 26, opacity: 0, duration: .9 }, 1.15);
+}
+
+
+/*
 	destination-2 — the cards slide and loop, autoplay and drag; each card is scaled, moved and leant by its distance (p) from the middle, so at rest
 	the five look as in the design (380 / 268 / 200 wide, the sides leant 18deg), and in between they flow into each other
 */
@@ -2988,6 +3100,10 @@ ttDesti2Plane();
 ttDesti2Balloon();
 ttPackage2Shapes();
 ttAbout2Shape();
+ttAbout2Imgs();
+ttAbout2Stats();
+ttOffer2Intro();
+ttPackage2Fan();
 ttFaq2Art();
 ttAbout1Drift();
 ttAbout1Photos();
