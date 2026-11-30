@@ -230,12 +230,19 @@
         opacity: 0.8;
     }
 
-    // the ring is white on the dark card
+    // the ring is white on the dark card; on hover the pill stays blue (the black one would vanish into the card)
     &-btn {
         margin-top: 32px;
 
         .icon {
             background: #fff;
+        }
+
+        &:hover {
+            &::before,
+            .shape {
+                background: var(--tt-clr-sd-1);
+            }
         }
     }
 }

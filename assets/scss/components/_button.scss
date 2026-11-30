@@ -159,13 +159,30 @@
 
     .shape {
         position: absolute;
-        inset: 0;
+        inset: 0 0 0 auto;
+        width: 96px;
         background: var(--tt-clr-sd-1);
-        -webkit-mask-size: 100% 100%;
-        mask-size: 100% 100%;
+        // only the right 96 of the 221 shape (pill end, neck, ring) stuck to the right: the ring stays round and level with the circle at any text length; the pill comes from ::before
+        -webkit-mask-size: 221px 100%;
+        mask-size: 221px 100%;
+        -webkit-mask-position: right center;
+        mask-position: right center;
         -webkit-mask-repeat: no-repeat;
         mask-repeat: no-repeat;
-        transition: var(--tt-cube-1);
+        transition: background .35s ease, opacity .35s ease;
+    }
+
+    // under the shape, the same pill as its left part (139 + 26 radius); on hover the shape fades and this pill grows to the circle's new place (4px around it)
+    &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: calc(100% - 56px);
+        height: 100%;
+        border-radius: 26px;
+        background: var(--tt-clr-sd-1);
+        transition: width .35s ease, background .35s ease;
     }
 
     .text,
@@ -185,24 +202,38 @@
         font-size: 20px;
         line-height: 1;
         color: var(--tt-clr-sd-1);
-        transition: var(--tt-cube-1);
+        transition: background .35s ease, color .35s ease, transform .35s ease;
 
+        // the arrow rests tilted 12deg
         i {
             display: block;
+            transform: rotate(-12deg);
+            transition: transform .35s ease;
         }
     }
 
+    // hover: the circle with the arrow goes 10 left, the arrow straightens, the pill fills out; the text stays
     &:hover {
         color: #fff;
 
+        &::before {
+            width: calc(100% - 10px);
+            background: var(--tt-clr-h-1);
+        }
+
         .shape {
             background: var(--tt-clr-h-1);
+            opacity: 0;
         }
 
         .icon {
             background: var(--tt-clr-pr-1);
             color: #fff;
-            transform: rotate(45deg);
+            transform: translateX(-10px);
+
+            i {
+                transform: rotate(0deg);
+            }
         }
     }
 }

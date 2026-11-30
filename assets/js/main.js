@@ -135,6 +135,8 @@ var agHero3First = null;
 var agHero2Swiper = null;
 var ttHero1First = null;
 var ttHero1Floats = [];
+var ttHero2First = null;
+var ttHero2Floats = [];
 
 
 /*
@@ -202,6 +204,86 @@ function ttHero1Intro() {
 	drift(bgCloud, { xPercent: -3, duration: 4 });
 
 	ttHero1First = tl;
+}
+
+
+/*
+	hero-2 — after the preloader: the doodles and the cloud slide in, the word rises, the plane flies in, the travelers rise; then the cloud and the plane drift and the boat rocks for ever
+*/
+function ttHero2Intro() {
+
+	var area = document.querySelector(".tt-hero-2-area");
+	if (!area || prefersReducedMotion()) return;
+
+	var q = function (selector) {
+		return area.querySelector(selector);
+	};
+
+	var shape = q(".tt-hero-2-bg-shape");
+	var word = q(".tt-hero-2-word");
+	var cloud = q(".tt-hero-2-cloud");
+	var plane = q(".tt-hero-2-plane");
+	var people = q(".tt-hero-2-people");
+	if (!people) return;
+	var subtitle = q(".tt-hero-2-content .tt-subtitle-1");
+	var title = q(".tt-hero-2-title");
+	var text = q(".tt-hero-2-content .tt-p-1");
+	var btn = q(".tt-hero-2-content .btn-elm");
+	var btnIcon = q(".tt-hero-2-btn .icon");
+	var booking = q(".tt-hero-2-booking");
+	var titleSplit = new SplitText(title, { type: "words" });
+	var titleWords = titleSplit.words;
+
+	// from-tweens park the parts behind the preloader, afterPreloader plays the timeline
+	var tl = gsap.timeline({ paused: true, defaults: { ease: "power3.out" } });
+
+	// the arrow circle has a css transition and a hover transform: the transition stays off while it turns in, and its inline transform is cleared after, or it beats the hover
+	gsap.set(btnIcon, { transition: "none" });
+
+	tl.from(subtitle, { clipPath: "inset(0 100% 0 0)", x: -12, duration: .9, ease: "power2.out" }, .3)
+		.from(titleWords, { y: 50, opacity: 0, duration: 1, stagger: .08 }, .4)
+		.from(text, { y: 30, opacity: 0, duration: .9 }, .9)
+		.from(btn, { y: 30, opacity: 0, duration: .9, clearProps: "opacity,transform" }, 1.05)
+		.from(btnIcon, { rotation: -180, duration: 1, ease: "back.out(1.4)", clearProps: "transform,transition" }, 1.15)
+		.from(booking, { y: 60, opacity: 0, duration: 1.2 }, 1.2)
+		.from(shape, { x: -140, opacity: 0, duration: 2, ease: "power2.out" }, .1)
+		.from(cloud, { x: 140, opacity: 0, duration: 2, ease: "power2.out" }, .1)
+		// the boat glides in from under the arch (the arch clips it) swaying all the way (the rocking below starts with it)
+		.from(people, { y: function () { return people.offsetHeight * .95; }, duration: 2.6, ease: "power2.out" }, .2)
+		// the word fades up once the boat is in
+		.from(word, { y: 50, opacity: 0, duration: 1.2, ease: "power3.out" }, 2.7)
+		// the plane faces left: it flies in from the right edge, climbing
+		.from(plane, { x: 600, y: 140, rotation: 8, opacity: 0, duration: 2.2, ease: "power2.out" }, .5);
+
+	// once in, they move for ever (yPercent / xPercent / rotation, so they never fight the fly-in)
+	function drift(target, vars) {
+		ttHero2Floats.push(gsap.to(target, Object.assign({ ease: "sine.inOut", yoyo: true, repeat: -1, paused: true }, vars)));
+	}
+
+	drift(plane, { yPercent: -10, duration: 2.6 });
+	drift(cloud, { xPercent: -6, duration: 4 });
+
+	// it rocks on the water from the first frame of the entry and for ever: it rolls about its foot and heaves up and down, two beats that never line up.
+	// It only sinks below its resting place (heave 2 to 3% = 11 to 17px down, roll +-1deg lifts an edge 10px at most), so the video never shows under it at the foot of the arch
+	gsap.set(people, { transformOrigin: "50% 100%" });
+	var roll = gsap.timeline({ paused: true })
+		.to(people, { rotation: 1, duration: 1, ease: "sine.inOut" })
+		.to(people, { rotation: -1, duration: 2, ease: "sine.inOut", yoyo: true, repeat: -1 });
+	var heave = gsap.timeline({ paused: true })
+		.to(people, { yPercent: 3, duration: .9, ease: "sine.inOut" })
+		.to(people, { yPercent: 2, duration: 1.5, ease: "sine.inOut", yoyo: true, repeat: -1 });
+	tl.call(function () {
+		roll.play();
+		heave.play();
+	}, null, .2);
+
+	tl.eventCallback("onComplete", function () {
+		gsap.set([text, booking], { clearProps: "opacity,transform" });
+		// the plain title comes back, so a resize re-wraps it
+		titleSplit.revert();
+	});
+
+	ttHero2First = tl;
 }
 
 
@@ -363,6 +445,216 @@ function ttDesti2Plane() {
 	});
 
 	tween.paused(!trigger.isActive);
+}
+
+
+/*
+	destination-2 — the balloon rises into place with a springy stop when it comes into view, then floats for ever (from 1200px, where it is shown; floats only in view)
+*/
+function ttDesti2Balloon() {
+
+	var balloon = document.querySelector(".tt-desti-2-balloon");
+	if (!balloon || prefersReducedMotion()) return;
+
+	gsap.matchMedia().add("(min-width: 1200px)", function () {
+		var shown = false;
+
+		// three different lengths, so it never repeats the same figure; they wait for the entry (same properties)
+		var floats = [
+			gsap.to(balloon, { y: -16, duration: 3.2, ease: "sine.inOut", repeat: -1, yoyo: true, paused: true }),
+			gsap.to(balloon, { x: 9, duration: 4.4, ease: "sine.inOut", repeat: -1, yoyo: true, paused: true }),
+			gsap.to(balloon, { rotation: 3, duration: 3.8, ease: "sine.inOut", repeat: -1, yoyo: true, paused: true })
+		];
+
+		var view = ScrollTrigger.create({
+			trigger: balloon,
+			start: "top bottom",
+			end: "bottom top",
+			onToggle: function (self) {
+				floats.forEach(function (t) { (self.isActive && shown) ? t.play() : t.pause(); });
+			}
+		});
+
+		gsap.from(balloon, {
+			y: 150,
+			x: -24,
+			rotation: -10,
+			opacity: 0,
+			duration: 1.6,
+			ease: "back.out(1.4)",
+			clearProps: "transform,opacity",
+			scrollTrigger: { trigger: balloon, start: "top 88%", once: true },
+			onComplete: function () {
+				shown = true;
+				if (view.isActive) floats.forEach(function (t) { t.play(); });
+			}
+		});
+	});
+}
+
+
+/*
+	sketches (package-2, about-2) — a sketch rises into place with a springy stop when it comes into view, then floats for ever (floats only in view);
+	n makes each one's floats a bit longer than the last. Relative values (+= / -=), because the css may turn it over (the mountain of package-2: rotate 180)
+*/
+function ttShapeIn(shape, n) {
+
+	if (!shape) return;
+	var shown = false;
+
+	var floats = [
+		gsap.to(shape, { y: "-=" + (12 + n * 3), duration: 3 + n * .5, ease: "sine.inOut", repeat: -1, yoyo: true, paused: true }),
+		gsap.to(shape, { x: "+=" + (7 + n * 2), duration: 4.2 + n * .4, ease: "sine.inOut", repeat: -1, yoyo: true, paused: true }),
+		gsap.to(shape, { rotation: "+=" + (2.5 + n * .5), duration: 3.6 + n * .6, ease: "sine.inOut", repeat: -1, yoyo: true, paused: true })
+	];
+
+	var view = ScrollTrigger.create({
+		trigger: shape,
+		start: "top bottom",
+		end: "bottom top",
+		onToggle: function (self) {
+			floats.forEach(function (t) { (self.isActive && shown) ? t.play() : t.pause(); });
+		}
+	});
+
+	gsap.from(shape, {
+		y: "+=150",
+		x: "-=24",
+		rotation: "-=10",
+		opacity: 0,
+		duration: 1.6,
+		ease: "back.out(1.4)",
+		clearProps: "opacity",
+		scrollTrigger: { trigger: shape, start: "top 88%", once: true },
+		onComplete: function () {
+			shown = true;
+			if (view.isActive) floats.forEach(function (t) { t.play(); });
+		}
+	});
+}
+
+
+/*
+	package-2 — the balloons, the mountain and the signpost (from 1400px, 1200px for the signpost: the css hides them below)
+*/
+function ttPackage2Shapes() {
+
+	var area = document.querySelector(".tt-package-2-area");
+	if (!area || prefersReducedMotion()) return;
+
+	var mm = gsap.matchMedia();
+
+	mm.add("(min-width: 1400px)", function () {
+		ttShapeIn(area.querySelector(".tt-package-2-shape.is-1"), 0);
+		ttShapeIn(area.querySelector(".tt-package-2-shape.is-2"), 1);
+	});
+
+	mm.add("(min-width: 1200px)", function () {
+		ttShapeIn(area.querySelector(".tt-package-2-shape.is-3"), 2);
+	});
+}
+
+
+/*
+	about-2 — the plane and its path (from 1400px, where the css shows it)
+*/
+function ttAbout2Shape() {
+
+	var shape = document.querySelector(".tt-about-2-shape");
+	if (!shape || prefersReducedMotion()) return;
+
+	gsap.matchMedia().add("(min-width: 1400px)", function () {
+		ttShapeIn(shape, 3);
+	});
+}
+
+
+/*
+	faq-2 — the art when it comes into view: the island zooms in, the tree comes in from the right and sways about its right bottom corner, the clouds come in from the left and drift, all for ever (only in view)
+*/
+function ttFaq2Art() {
+
+	var area = document.querySelector(".tt-faq-2-area");
+	if (!area || prefersReducedMotion()) return;
+
+	var mm = gsap.matchMedia();
+
+	// the clouds: from the left edge, then they drift to and fro (the second one with other lengths); the drift waits for the entry (same x) and runs only in view
+	mm.add("(min-width: 576px)", function () {
+		area.querySelectorAll(".tt-faq-2-cloud").forEach(function (cloud, i) {
+			var shown = false;
+			var floats = [
+				gsap.to(cloud, { x: "+=" + (i ? -34 : 40), duration: 6 + i * 1.7, ease: "sine.inOut", yoyo: true, repeat: -1, paused: true }),
+				gsap.to(cloud, { y: "-=" + (i ? 12 : 10), duration: 4.3 + i * 1.1, ease: "sine.inOut", yoyo: true, repeat: -1, paused: true })
+			];
+
+			var view = ScrollTrigger.create({
+				trigger: cloud,
+				start: "top bottom",
+				end: "bottom top",
+				onToggle: function (self) {
+					floats.forEach(function (t) { (self.isActive && shown) ? t.play() : t.pause(); });
+				}
+			});
+
+			gsap.from(cloud, {
+				x: "-=420",
+				opacity: 0,
+				duration: 2.2,
+				ease: "power2.out",
+				clearProps: "opacity",
+				scrollTrigger: { trigger: cloud, start: "top 90%", once: true },
+				onComplete: function () {
+					shown = true;
+					if (view.isActive) floats.forEach(function (t) { t.play(); });
+				}
+			});
+		});
+	});
+
+	// the island and the tree are shown from 1200px (the css hides them below)
+	mm.add("(min-width: 1200px)", function () {
+		var island = area.querySelector(".tt-faq-2-island-img");
+		var tree = area.querySelector(".tt-faq-2-tree");
+
+		// the island is the one that blends (darken), so it is the one that moves; its own foot-fade stays where it is
+		if (island) {
+			gsap.from(island, { scale: .55, opacity: 0, transformOrigin: "50% 100%", duration: 1.8, ease: "power3.out", clearProps: "opacity", scrollTrigger: { trigger: area.querySelector(".tt-faq-2-island"), start: "top 92%", once: true } });
+		}
+
+		if (tree) {
+			var shown = false;
+			gsap.set(tree, { transformOrigin: "100% 100%" });
+
+			// the foot (right bottom corner) stays, the top and the left sway about it
+			var sway = gsap.timeline({ paused: true })
+				.to(tree, { rotation: 2.2, duration: 1.7, ease: "sine.inOut" })
+				.to(tree, { rotation: -2.2, duration: 3.4, ease: "sine.inOut", yoyo: true, repeat: -1 });
+
+			var view = ScrollTrigger.create({
+				trigger: tree,
+				start: "top bottom",
+				end: "bottom top",
+				onToggle: function (self) {
+					(self.isActive && shown) ? sway.play() : sway.pause();
+				}
+			});
+
+			gsap.from(tree, {
+				x: "+=260",
+				opacity: 0,
+				duration: 1.8,
+				ease: "power3.out",
+				clearProps: "opacity",
+				scrollTrigger: { trigger: tree, start: "top 88%", once: true },
+				// the sway starts with the entry (rotation and x do not clash), so it comes in swaying
+				onStart: function () {
+					shown = true;
+					if (view.isActive) sway.play();
+				}
+			});
+		}
+	});
 }
 
 
@@ -1201,6 +1493,62 @@ function ttFoot1Intro() {
 		// the plane flies on and out, the route fades
 		.to(plane, { x: function () { return wrap.offsetWidth + 160; }, opacity: 0, duration: .7, ease: "power1.in" }, 2.2)
 		.to(trail, { opacity: 0, duration: .9, ease: "power1.out" }, 2.3);
+}
+
+
+/*
+	foot-2 — the photo is scrubbed by the scroll (parallax rise + zoom-out + light), the big word flips up letter by letter out of a blur
+*/
+function ttFoot2Intro() {
+
+	var area = document.querySelector(".tt-foot-2-area");
+	var bg = area && area.querySelector(".tt-foot-2-bg");
+	var word = area && area.querySelector(".tt-foot-2-word");
+	if (!bg || !word || prefersReducedMotion()) return;
+
+	// the photo ends at rest on the last pixel of the page (= the design); the start is counted from its own top edge (29% down the footer)
+	gsap.fromTo(bg,
+		{ yPercent: 9, scale: 1.25, transformOrigin: "50% 100%", filter: "brightness(.35) saturate(.7)" },
+		{
+			yPercent: 0,
+			scale: 1,
+			filter: "brightness(1) saturate(1)",
+			ease: "none",
+			scrollTrigger: {
+				trigger: area,
+				start: function () { return "top+=" + bg.offsetTop + " bottom"; },
+				end: "bottom bottom",
+				scrub: 1.2,
+				invalidateOnRefresh: true
+			}
+		}
+	);
+
+	// the word is on screen only for the last 130px of the page, so it is timed, not scrubbed; both copies are split alike and move together
+	var sharp = word.querySelector(".sharp");
+	var blur = word.querySelector(".blur");
+	var split = [new SplitText(sharp, { type: "chars" }), new SplitText(blur, { type: "chars" })];
+	var chars = split[0].chars.concat(split[1].chars);
+
+	gsap.set(chars, { opacity: 0, y: "0.4em", rotationX: -90, transformPerspective: 700, transformOrigin: "50% 100%" });
+
+	var tl = gsap.timeline({
+		scrollTrigger: { trigger: word, start: "top 98%", once: true },
+		onComplete: function () {
+			split.forEach(function (s) { s.revert(); });
+			// revert leaves style="null" behind
+			sharp.removeAttribute("style");
+			blur.removeAttribute("style");
+		}
+	});
+
+	// the same letter of both copies starts together
+	split[0].chars.forEach(function (ch, i) {
+		tl.to([ch, split[1].chars[i]], { opacity: 1, y: 0, rotationX: 0, duration: 1.3, ease: "power3.out" }, i * .07);
+	});
+
+	// the soft copy starts out of focus and settles to the blur of the css
+	tl.fromTo(blur, { filter: "blur(60px)" }, { filter: "blur(14px)", duration: 1.8, ease: "power2.out", clearProps: "filter" }, 0);
 }
 
 
@@ -2438,6 +2786,10 @@ function afterPreloader() {
 	ttHero1Floats.forEach(function (tween) {
 		tween.play();
 	});
+	if (ttHero2First) ttHero2First.play();
+	ttHero2Floats.forEach(function (tween) {
+		tween.play();
+	});
 
 	// titles that waited behind the preloader (main-common.js) come in
 	(window.waTextEffectWaiting || []).forEach(function (tl) {
@@ -2626,12 +2978,17 @@ ScrollTrigger.refresh();
 
 agHero1Intro();
 ttHero1Intro();
+ttHero2Intro();
 ttHero1Booking();
 ttDesti1Slider();
 ttDesti1Plane();
 ttDesti1Lines();
 ttDesti2Slider();
 ttDesti2Plane();
+ttDesti2Balloon();
+ttPackage2Shapes();
+ttAbout2Shape();
+ttFaq2Art();
 ttAbout1Drift();
 ttAbout1Photos();
 ttAbout1Float();
@@ -2654,6 +3011,7 @@ ttGallery2Swap();
 ttTesti1Marquee();
 ttCta1Intro();
 ttFoot1Intro();
+ttFoot2Intro();
 agHero2Slider();
 agHero2Intro();
 agHero3Intro();

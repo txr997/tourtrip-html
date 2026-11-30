@@ -1989,13 +1989,27 @@ input:focus::placeholder, textarea:focus::placeholder {
 }
 .tt-pr-btn-2 .shape {
   position: absolute;
-  inset: 0;
+  inset: 0 0 0 auto;
+  width: 96px;
   background: var(--tt-clr-sd-1);
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
+  -webkit-mask-size: 221px 100%;
+  mask-size: 221px 100%;
+  -webkit-mask-position: right center;
+  mask-position: right center;
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
-  transition: var(--tt-cube-1);
+  transition: background 0.35s ease, opacity 0.35s ease;
+}
+.tt-pr-btn-2::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(100% - 56px);
+  height: 100%;
+  border-radius: 26px;
+  background: var(--tt-clr-sd-1);
+  transition: width 0.35s ease, background 0.35s ease;
 }
 .tt-pr-btn-2 .text,
 .tt-pr-btn-2 .icon {
@@ -2013,21 +2027,31 @@ input:focus::placeholder, textarea:focus::placeholder {
   font-size: 20px;
   line-height: 1;
   color: var(--tt-clr-sd-1);
-  transition: var(--tt-cube-1);
+  transition: background 0.35s ease, color 0.35s ease, transform 0.35s ease;
 }
 .tt-pr-btn-2 .icon i {
   display: block;
+  transform: rotate(-12deg);
+  transition: transform 0.35s ease;
 }
 .tt-pr-btn-2:hover {
   color: #fff;
 }
+.tt-pr-btn-2:hover::before {
+  width: calc(100% - 10px);
+  background: var(--tt-clr-h-1);
+}
 .tt-pr-btn-2:hover .shape {
   background: var(--tt-clr-h-1);
+  opacity: 0;
 }
 .tt-pr-btn-2:hover .icon {
   background: var(--tt-clr-pr-1);
   color: #fff;
-  transform: rotate(45deg);
+  transform: translateX(-10px);
+}
+.tt-pr-btn-2:hover .icon i {
+  transform: rotate(0deg);
 }
 
 .tt-pr-btn-3 {
@@ -5491,6 +5515,10 @@ html.tt-preloading {
 }
 .tt-offer-2-btn .icon {
   background: #fff;
+}
+.tt-offer-2-btn:hover::before,
+.tt-offer-2-btn:hover .shape {
+  background: var(--tt-clr-sd-1);
 }
 
 /*
@@ -10913,7 +10941,7 @@ html.tt-preloading {
 .tt-foot-2-word {
   position: relative;
   flex: none;
-  top: -0.0389em;
+  top: 0;
   text-transform: uppercase;
   white-space: nowrap;
   letter-spacing: -1px;
