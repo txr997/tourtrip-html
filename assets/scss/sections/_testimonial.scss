@@ -789,3 +789,17 @@
 /*
     tt-testi-2-end
 */
+
+
+// home 3: beige page, the quote boxes and the avatar rings are beige too
+.tt-testi-1-area.is-h3 {
+    background: var(--tt-clr-bg-1);
+
+    .tt-testi-1-quote {
+        background: var(--tt-clr-bg-1);
+    }
+
+    .tt-testi-1-avatar {
+        box-shadow: 0 0 0 4px var(--tt-clr-bg-1);
+    }
+}

@@ -515,3 +515,17 @@
 /*
     tt-blog-2-end
 */
+
+
+// home 3: beige page, no foot (the cta starts right under the cards), white text card with a beige arrow
+.tt-blog-2-area.is-h3 {
+    background: var(--tt-clr-bg-1);
+
+    .tt-blog-2-body {
+        background: #fff;
+    }
+
+    .tt-blog-2-card:not(:hover) .tt-blog-2-go::before {
+        background: var(--tt-clr-bg-1);
+    }
+}

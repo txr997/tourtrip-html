@@ -412,6 +412,253 @@
 */
 
 
+/*
+    tt-header-3-start
+*/
+.tt-header-3 {
+    // laid over the hero, 12px from the top (1920 design): one 112px bar, the black topbar 36 high, the logo row 44
+    &-area {
+        position: absolute;
+        top: 12px;
+        left: 0;
+        width: 100%;
+        z-index: 4;
+    }
+
+    // a 2px line + 2px = the topbar sits 4 in, 14 above the row and 14 under it
+    &-box {
+        padding: 2px 2px 12px;
+        border: 2px solid rgb(10 10 10 / 12%);
+        border-radius: 12px;
+        background: var(--tt-clr-bg-1);
+    }
+
+    &-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        height: 36px;
+        padding: 0 20px;
+        border-radius: 8px;
+        background: #0A0A0A;
+
+        @media #{$xs} {
+            padding: 0 12px;
+        }
+    }
+
+    &-info {
+        display: flex;
+        align-items: center;
+        gap: 68px;
+
+        @media #{$xxl} {
+            gap: 56px;
+        }
+
+        @media #{$xl} {
+            gap: 40px;
+        }
+
+        @media #{$lg,$md,$sm} {
+            gap: 32px;
+        }
+    }
+
+    // the divider sits half a gap before every item but the first
+    &-info-item {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--tt-font-1);
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 24px;
+        white-space: nowrap;
+        color: rgb(255 255 255 / 80%);
+
+        .icon {
+            flex: none;
+            width: 18px;
+            font-size: 15px;
+            text-align: center;
+            color: var(--tt-clr-pr-1);
+        }
+
+        a {
+            color: inherit;
+            transition: var(--tt-cube-1);
+
+            &:hover {
+                color: #fff;
+            }
+        }
+
+        &.is-address {
+            font-size: 15px;
+        }
+
+        & + &::before {
+            content: "";
+            position: absolute;
+            top: 2px;
+            bottom: 2px;
+            left: -34px;
+            width: 1px;
+            background: linear-gradient(180deg, transparent, rgb(255 255 255 / 24%), transparent);
+
+            @media #{$xxl} {
+                left: -28px;
+            }
+
+            @media #{$xl} {
+                left: -20px;
+            }
+
+            @media #{$lg,$md,$sm} {
+                left: -16px;
+            }
+        }
+
+        // the address goes first, then the mail
+        @media #{$lg,$md,$sm,$xs} {
+            &.is-address {
+                display: none;
+            }
+        }
+
+        @media #{$xs} {
+            &.is-mail {
+                display: none;
+            }
+        }
+    }
+
+    &-social {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font-size: 14px;
+        line-height: 1;
+
+        .title {
+            margin-right: -4px;
+            font-family: var(--tt-font-1);
+            font-size: 16px;
+            font-weight: 500;
+            line-height: 24px;
+            color: #fff;
+
+            @media #{$xs} {
+                display: none;
+            }
+        }
+
+        .link {
+            color: rgb(255 255 255 / 80%);
+            transition: var(--tt-cube-1);
+
+            &:hover {
+                color: var(--tt-clr-pr-1);
+            }
+        }
+    }
+
+    // the logo row: logo + menu on the left, the actions on the right, 44px high, 20 in from the topbar
+    &-wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        height: 44px;
+        margin-top: 14px;
+        padding: 0 24px;
+
+        @media #{$xs} {
+            padding: 0 10px;
+        }
+    }
+
+    &-left {
+        display: flex;
+        align-items: center;
+        gap: 80px;
+        min-width: 0;
+
+        @media #{$xxl} {
+            gap: 60px;
+        }
+
+        @media #{$xl} {
+            gap: 40px;
+        }
+    }
+
+    &-logo-elm {
+        display: block;
+        flex: none;
+    }
+
+    &-logo-img {
+        width: 154px;
+        height: 44px;
+
+        @media #{$xs} {
+            width: 120px;
+            height: 35px;
+        }
+    }
+
+    &-menu-card {
+        align-items: center;
+
+        .tt-main-navigation .navbar-nav {
+            gap: 48px;
+
+            @media #{$xxl} {
+                gap: 40px;
+            }
+
+            @media #{$xl} {
+                gap: 28px;
+            }
+        }
+    }
+
+    // the search is 48 from the button, the button 12 from the menu box
+    &-action-card {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        .tt-search-btn-1 {
+            margin-right: 36px;
+
+            @media #{$xl,$lg,$md,$sm,$xs} {
+                margin-right: 12px;
+            }
+
+            @media #{$xl} {
+                .text {
+                    display: none;
+                }
+            }
+        }
+
+        @media (max-width: 575px) {
+            .tt-sd-btn-1 {
+                display: none;
+            }
+        }
+    }
+}
+/*
+    tt-header-3-end
+*/
+
+
 .wa_sticky_header {
     position: fixed;
     width: 100%;

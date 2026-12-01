@@ -137,6 +137,7 @@ var ttHero1First = null;
 var ttHero1Floats = [];
 var ttHero2First = null;
 var ttHero2Floats = [];
+var ttHero3First = null;
 
 
 /*
@@ -284,6 +285,74 @@ function ttHero2Intro() {
 	});
 
 	ttHero2First = tl;
+}
+
+
+/*
+	hero-3 — after the preloader: the video settles, the badge spins in, the booking card is last (the title is wa_text_effect, parked by data-wa-text-wait)
+*/
+function ttHero3Intro() {
+
+	var area = document.querySelector(".tt-hero-3-area");
+	if (!area) return;
+
+	// the selects of the card are nice-selects
+	if ($.fn.niceSelect) $(area.querySelectorAll(".tt-hero-3-card select")).niceSelect();
+
+	if (prefersReducedMotion()) return;
+
+	var video = area.querySelector(".tt-hero-3-video");
+	var badge = area.querySelector(".tt-hero-3-badge");
+	var card = area.querySelector(".tt-hero-3-card");
+	var pill = area.querySelector(".tt-hero-3-pill");
+	var avatars = area.querySelector(".tt-hero-3-avatars");
+	var plane = area.querySelector(".tt-hero-3-plane");
+	var avatarsGap = parseFloat(getComputedStyle(avatars).fontSize) * .3;
+
+	// from-tweens park the parts behind the preloader, afterPreloader plays the timeline
+	var tl = gsap.timeline({ paused: true, defaults: { ease: "power3.out" } });
+
+	// the pictures of the title wait for its wipe (2s, it masks the title till then): they pop in one after the other, the plane climbs last
+	tl.from(pill, { scale: 0, rotation: -20, duration: 1.1, ease: "back.out(2)", clearProps: "transform" }, 1.8)
+		// World's and Natural stand side by side (the avatars take no room, the negative margins cancel the two gaps of 0.3em), then the pictures open between them and push them apart
+		.from(avatars, { width: 0, marginLeft: -avatarsGap, marginRight: -avatarsGap, opacity: 0, duration: 1.3, ease: "power3.inOut", clearProps: "width,marginLeft,marginRight,opacity" }, 1.95)
+		.from(plane, { x: -70, y: 150, rotation: 14, opacity: 0, duration: 1.4, ease: "power3.out", clearProps: "transform,opacity" }, 2.1)
+		.from(video, { scale: 1.12, duration: 2.2, ease: "power2.out" }, .1)
+		.from(badge, { scale: 0, rotation: -120, opacity: 0, duration: 1.2, ease: "back.out(1.4)", clearProps: "transform,opacity" }, .9)
+		.from(card, { y: 80, opacity: 0, duration: 1.2, clearProps: "opacity,transform" }, 1);
+
+	// once in, the plane hovers for ever (yPercent, so it never fights the climb)
+	tl.eventCallback("onComplete", function () {
+		gsap.to(plane, { yPercent: -8, duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: -1 });
+	});
+
+	ttHero3First = tl;
+}
+
+
+/*
+	contact-3 — the photo grows from a rounded frame to the full width as the section scrolls in, settling from a zoom (scrubbed)
+*/
+function ttContact3Intro() {
+
+	var area = document.querySelector(".tt-contact-3-area");
+	var bg = area && area.querySelector(".tt-contact-3-bg");
+	if (!bg || prefersReducedMotion()) return;
+
+	var side = window.innerWidth < 768 ? "6%" : "20%";
+
+	gsap.fromTo(bg,
+		{ clipPath: "inset(14% " + side + " 24% " + side + " round 32px)", scale: 1.18 },
+		{ clipPath: "inset(0% 0% 0% 0% round 0px)", scale: 1, ease: "none", scrollTrigger: { trigger: area, start: "top 92%", end: "top 18%", scrub: 1 } }
+	);
+}
+
+
+/*
+	contact-3 — the select of the form is a nice-select
+*/
+function ttContact3Select() {
+	if ($.fn.niceSelect) $(".tt-contact-3-form select").niceSelect();
 }
 
 
@@ -1572,6 +1641,30 @@ function ttCta1Intro() {
 		.from(btn, { x: 40, opacity: 0, duration: .9, clearProps: "transform,opacity" }, .9)
 		.from(btnIcon, { x: -14, opacity: 0, duration: .7, clearProps: "transform,opacity" }, 1.4);
 }
+
+
+/*
+	foot-3 — on scroll: the three photos are dealt onto the pile one by one, each turning into its tilt
+*/
+function ttFoot3Intro() {
+
+	var collage = document.querySelector(".tt-foot-3-collage");
+	if (!collage || prefersReducedMotion()) return;
+
+	var pics = collage.querySelectorAll(".tt-foot-3-pic");
+	// where each photo comes from: [x, y, extra turn]
+	var from = [[-70, -90, -24], [-90, 70, 16], [80, 90, 26]];
+
+	pics.forEach(function (pic, i) {
+		gsap.from(pic, {
+			x: from[i][0], y: from[i][1], rotation: "+=" + from[i][2],
+			scale: 0.6, opacity: 0, duration: 1.1, ease: "back.out(1.4)", delay: i * 0.22,
+			clearProps: "transform,opacity",
+			scrollTrigger: { trigger: collage, start: "top 88%", once: true }
+		});
+	});
+}
+
 
 
 /*
@@ -2902,6 +2995,7 @@ function afterPreloader() {
 	ttHero2Floats.forEach(function (tween) {
 		tween.play();
 	});
+	if (ttHero3First) ttHero3First.play();
 
 	// titles that waited behind the preloader (main-common.js) come in
 	(window.waTextEffectWaiting || []).forEach(function (tl) {
@@ -3091,6 +3185,9 @@ ScrollTrigger.refresh();
 agHero1Intro();
 ttHero1Intro();
 ttHero2Intro();
+ttHero3Intro();
+ttContact3Select();
+ttContact3Intro();
 ttHero1Booking();
 ttDesti1Slider();
 ttDesti1Plane();
@@ -3128,6 +3225,7 @@ ttTesti1Marquee();
 ttCta1Intro();
 ttFoot1Intro();
 ttFoot2Intro();
+ttFoot3Intro();
 agHero2Slider();
 agHero2Intro();
 agHero3Intro();

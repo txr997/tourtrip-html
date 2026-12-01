@@ -877,3 +877,413 @@ $narrow: "(max-width: 575px)";
 /*
     tt-foot-2-end
 */
+
+
+/*
+    tt-foot-3-start
+*/
+.tt-foot-3 {
+    // 1920 design, 826 high: 134 on top, the columns 274, 72, the newsletter 260, 86 under
+    &-area {
+        position: relative;
+        padding: 134px 0 86px;
+        background: var(--tt-clr-h-1);
+
+        @media #{$xxxl} {
+            padding-top: 120px;
+        }
+
+        @media #{$xxl} {
+            padding-top: 100px;
+        }
+
+        @media #{$xl} {
+            padding-top: 90px;
+            padding-bottom: 72px;
+        }
+
+        @media #{$lg} {
+            padding: 80px 0 64px;
+        }
+
+        @media #{$md} {
+            padding: 64px 0 56px;
+        }
+
+        @media #{$xs} {
+            padding: 56px 0 48px;
+        }
+    }
+
+    // the paper texture at 24%
+    &-bg {
+        position: absolute;
+        inset: 0;
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+        pointer-events: none;
+    }
+
+    &-wrap {
+        position: relative;
+    }
+
+    // the brand 516 on the left, the three columns 633 flush right
+    &-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 48px 40px;
+
+        @media #{$lg}, #{$md}, #{$xs} {
+            flex-direction: column;
+        }
+    }
+
+    &-brand {
+        flex: none;
+        width: 516px;
+
+        @media #{$xl} {
+            width: 380px;
+        }
+
+        @media #{$lg}, #{$md}, #{$xs} {
+            width: auto;
+            max-width: 560px;
+        }
+    }
+
+    // 209 x 60
+    &-logo {
+        display: block;
+        width: 209px;
+        height: 60px;
+    }
+
+    &-text {
+        margin-top: 32px;
+        color: rgb(255 255 255 / 80%);
+
+        @media #{$xs} {
+            margin-top: 24px;
+        }
+    }
+
+    &-social {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin-top: 40px;
+
+        @media #{$xs} {
+            margin-top: 28px;
+        }
+    }
+
+    // 48 round on #222; the active one is blue with a glow
+    &-social-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: #222;
+        font-size: 14px;
+        line-height: 1;
+        color: #fff;
+        transition: var(--tt-cube-1);
+
+        &:hover,
+        &.is-active {
+            background: var(--tt-clr-sd-1);
+            box-shadow: 2px 4px 9px var(--tt-clr-sd-1);
+            color: #fff;
+        }
+    }
+
+    // links 155, destinations 134, support 184: 80 apart
+    &-page {
+        display: flex;
+        gap: 40px 80px;
+
+        @media #{$xl} {
+            gap: 40px 48px;
+        }
+
+        @media #{$md} {
+            flex-wrap: wrap;
+            gap: 40px 56px;
+        }
+
+        @media #{$xs} {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 40px 24px;
+        }
+
+        @media #{$narrow} {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    &-col {
+        flex: none;
+
+        @media #{$xs} {
+            min-width: 0;
+        }
+    }
+
+    &-list {
+        display: grid;
+        gap: 12px;
+        margin-top: 24px;
+    }
+
+    // a 6px dot, white at 32%, 8 before the text
+    &-link {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: rgb(255 255 255 / 80%);
+        transition: var(--tt-cube-1);
+
+        &::before {
+            content: "";
+            flex: none;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgb(255 255 255 / 32%);
+            transition: var(--tt-cube-1);
+        }
+
+        &:hover,
+        &.is-active {
+            color: var(--tt-clr-pr-1);
+
+            &::before {
+                background: var(--tt-clr-pr-1);
+            }
+        }
+    }
+
+    // payments + copyright bottom-left, the newsletter 760 wide bottom-right; both end 28 above the foot of the photos
+    &-down {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 48px 40px;
+        margin-top: 72px;
+
+        @media #{$xl} {
+            margin-top: 64px;
+        }
+
+        @media #{$lg}, #{$md}, #{$xs} {
+            flex-direction: column;
+            align-items: flex-start;
+            margin-top: 56px;
+        }
+
+        @media #{$xs} {
+            margin-top: 48px;
+        }
+    }
+
+    &-end {
+        display: grid;
+        gap: 32px;
+        flex: none;
+        width: 447px;
+        margin-bottom: 28px;
+
+        @media #{$xl} {
+            width: 380px;
+        }
+
+        @media #{$lg}, #{$md}, #{$xs} {
+            width: auto;
+            max-width: 447px;
+            margin-bottom: 0;
+            order: 2;
+        }
+    }
+
+    // 328 x 28, the six cards in one picture
+    &-pay {
+        width: 328px;
+        max-width: 100%;
+        height: 28px;
+    }
+
+    &-copy {
+        color: rgb(255 255 255 / 60%);
+    }
+
+    &-copy-name {
+        color: #fff;
+    }
+
+    // the photos 205 wide, 50 before the card
+    &-news {
+        display: flex;
+        align-items: flex-end;
+        gap: 50px;
+        flex: 0 1 760px;
+        min-width: 0;
+        height: 260px;
+
+        @media #{$xl} {
+            gap: 32px;
+        }
+
+        @media #{$lg}, #{$md}, #{$xs} {
+            flex: none;
+            width: 100%;
+            max-width: 760px;
+        }
+
+        @media #{$xs} {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 32px;
+            height: auto;
+        }
+    }
+
+    &-collage {
+        position: relative;
+        flex: none;
+        width: 205px;
+        height: 260px;
+
+        @media #{$xs} {
+            height: 244px;
+        }
+    }
+
+    // each photo turns about its top-left corner; a 4px #202020 frame and a shadow
+    &-pic {
+        position: absolute;
+        box-shadow: 0 0 0 4px #202020, 8px 8px 24px rgb(0 0 0 / 80%);
+        transform-origin: 0 0;
+
+        &.is-1 {
+            top: 0;
+            left: 39px;
+            width: 164px;
+            height: 151px;
+            transform: rotate(15deg);
+        }
+
+        &.is-2 {
+            top: 124px;
+            left: 33px;
+            width: 102px;
+            height: 100px;
+        }
+
+        &.is-3 {
+            top: 179px;
+            left: 136px;
+            width: 72px;
+            height: 66px;
+            transform: rotate(14deg);
+        }
+    }
+
+    // the card ends 28 above the foot of the photos
+    &-card {
+        flex: 1 1 0;
+        min-width: 0;
+        margin-bottom: 28px;
+
+        @media #{$xs} {
+            width: 100%;
+            margin-bottom: 0;
+        }
+    }
+
+    &-news-title {
+        margin: 0;
+        font-family: var(--tt-font-2);
+        font-size: 36px;
+        font-weight: 400;
+        line-height: 1.1111;
+        color: #fff;
+
+        @media #{$xs} {
+            font-size: 30px;
+        }
+    }
+
+    &-news-text {
+        margin-top: 20px;
+        color: rgb(255 255 255 / 80%);
+    }
+
+    // 56 high glass pill; the 50 blue button sits 3 inside its right end
+    &-form {
+        position: relative;
+        margin-top: 32px;
+        border-radius: 62px;
+        background: rgb(255 255 255 / 8%);
+        -webkit-backdrop-filter: blur(23.5px);
+        backdrop-filter: blur(23.5px);
+        transition: var(--tt-cube-1);
+
+        &:focus-within {
+            box-shadow: 0 0 0 1px rgb(255 255 255 / 32%);
+        }
+    }
+
+    &-input {
+        display: block;
+        width: 100%;
+        height: 56px;
+        padding: 0 68px 0 28px;
+        border: 0;
+        border-radius: 62px;
+        outline: 0;
+        background: transparent;
+        font-family: var(--tt-font-1);
+        font-size: 16px;
+        line-height: 24px;
+        color: #fff;
+
+        &::placeholder {
+            color: rgb(255 255 255 / 52%);
+            opacity: 1;
+        }
+    }
+
+    &-send {
+        position: absolute;
+        top: 3px;
+        right: 3px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 50px;
+        height: 50px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: var(--tt-clr-sd-1);
+        box-shadow: 0 4px 12px rgb(1 95 201 / 40%);
+        color: #fff;
+        cursor: pointer;
+        transition: var(--tt-cube-1);
+
+        &:hover {
+            background: var(--tt-clr-pr-1);
+            box-shadow: 0 4px 12px rgb(235 102 43 / 40%);
+        }
+    }
+}
+/*
+    tt-foot-3-end
+*/

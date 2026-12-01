@@ -328,3 +328,25 @@
 /*
     tt-tour-1-end
 */
+
+
+// home 3: a white page without the brush edges, grey cards (white with the glow on hover), grey buttons
+.tt-tour-1-area.is-h3 {
+    background: #fff;
+
+    .tt-tour-1-wave {
+        display: none;
+    }
+
+    .tt-tour-1-card {
+        background: var(--tt-clr-bg-2);
+
+        &:hover {
+            background: #fff;
+        }
+
+        &:not(:hover) .tt-card-btn-1:not(:hover) {
+            background: var(--tt-clr-bd-1);
+        }
+    }
+}

@@ -156,3 +156,14 @@ $narrow: "(max-width: 575px)";
 /*
     tt-cta-1-end
 */
+
+
+// home 3: the fade comes from the beige page
+.tt-cta-1-area.is-h3 {
+    background: var(--tt-clr-bg-1);
+
+    .tt-cta-1-fade {
+        // eased stops so no seam shows where the photo starts
+        background: linear-gradient(180deg, rgb(246 239 230 / 100%) 0%, rgb(246 239 230 / 98.7%) 8%, rgb(246 239 230 / 95.1%) 16%, rgb(246 239 230 / 89.6%) 24%, rgb(246 239 230 / 82.4%) 32%, rgb(246 239 230 / 73.5%) 40%, rgb(246 239 230 / 63.7%) 48%, rgb(246 239 230 / 53.1%) 56%, rgb(246 239 230 / 42.2%) 64%, rgb(246 239 230 / 31.4%) 72%, rgb(246 239 230 / 21%) 80%, rgb(246 239 230 / 11.5%) 88%, rgb(246 239 230 / 4.3%) 95%, rgb(246 239 230 / 0%) 100%);
+    }
+}

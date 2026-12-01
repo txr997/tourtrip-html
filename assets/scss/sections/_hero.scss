@@ -808,3 +808,412 @@
 /*
     tt-hero-2-end
 */
+
+
+/*
+    tt-hero-3-start
+*/
+.tt-hero-3 {
+    // 1920 design, 1815 high: the title 224 down (268 high), the video 1182 under it, the card (514 high) climbs 379 over its foot and ends 6 above the bottom
+    &-area {
+        --photo-h: clamp(620px, 61.5625vw, 1182px);
+        --climb: min(379px, calc(var(--photo-h) - 320px));
+        position: relative;
+        z-index: 2;
+        padding: 224px 0 6px;
+        background: var(--tt-clr-bg-1);
+
+        @media #{$xxl} {
+            padding-top: 200px;
+        }
+
+        @media #{$xl} {
+            padding-top: 184px;
+        }
+
+        @media #{$lg} {
+            padding-top: 168px;
+        }
+
+        @media #{$md} {
+            padding-top: 176px;
+        }
+
+        @media #{$xs} {
+            padding-top: 176px;
+        }
+    }
+
+    // three centred lines, 8 apart; the pictures are in em of the 80px type, 24 from the words
+    // above the stage, so the plane climbing from under the last line is not hidden by the video
+    &-title {
+        position: relative;
+        z-index: 3;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.1em;
+        text-align: center;
+    }
+
+    &-line {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.3em;
+        white-space: nowrap;
+    }
+
+    // 120 x 80
+    &-pill {
+        flex: none;
+        width: 1.5em;
+        height: 1em;
+        border-radius: 100px;
+    }
+
+    // 160 x 64 in the design; the picture is 181 x 93.5 with the ring and shadow round it, so it takes a negative margin and sits 6.75 low
+    &-avatars {
+        position: relative;
+        top: 0.0844em;
+        flex: none;
+        width: 2.2625em;
+        height: 1.1688em;
+        margin: -0.1844em -0.1313em;
+    }
+
+    // 80 x 80
+    &-plane {
+        flex: none;
+        width: 1em;
+        height: 1em;
+    }
+
+    &-stage {
+        position: relative;
+        height: var(--photo-h);
+    }
+
+    // the video is cut by the shape: the top and the foot are arcs 158 deep
+    &-photo {
+        position: absolute;
+        inset: 0;
+        -webkit-mask-size: 100% 100%;
+        mask-size: 100% 100%;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+    }
+
+    &-video {
+        position: absolute;
+        inset: 0;
+    }
+
+    // 200 x 200 white disc with a 4px line, its centre on the top arc (155 down at 1920)
+    &-badge {
+        --badge: 200px;
+        position: absolute;
+        top: calc(13.1% - var(--badge) / 2);
+        left: 50%;
+        z-index: 2;
+        display: block;
+        width: var(--badge);
+        height: var(--badge);
+        margin-left: calc(var(--badge) / -2);
+        border: 4px solid var(--tt-clr-bg-1);
+        border-radius: 50%;
+        background: #fff;
+
+        @media #{$lg} {
+            --badge: 180px;
+        }
+
+        @media #{$md} {
+            --badge: 160px;
+        }
+
+        @media #{$sm} {
+            --badge: 140px;
+        }
+
+        @media (max-width: 575px) {
+            --badge: 120px;
+        }
+    }
+
+    // the ring is 152 of the 200 and turns slowly
+    &-badge-ring {
+        position: absolute;
+        top: 12%;
+        left: 12%;
+        width: 76%;
+        height: 76%;
+        animation: tt-hero-3-spin 28s linear infinite;
+
+        @media (prefers-reduced-motion: reduce) {
+            animation: none;
+        }
+    }
+
+    // the 88 disc of the beige, the 44 icon in it
+    &-badge-core {
+        position: absolute;
+        top: 28%;
+        left: 28%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 44%;
+        height: 44%;
+        border-radius: 50%;
+        background: var(--tt-clr-bg-1);
+    }
+
+    &-badge-icon {
+        width: 50%;
+        height: 50%;
+    }
+
+    // 752 x 514: a 6px white line, the content 38 in
+    &-card {
+        position: relative;
+        z-index: 3;
+        width: 752px;
+        max-width: 100%;
+        margin: calc(var(--climb) * -1) auto 0;
+        padding: 38px;
+        border: 6px solid #fff;
+        border-radius: 20px;
+        background: #fff;
+
+        @media #{$xs} {
+            padding: 22px 16px;
+        }
+    }
+
+    &-card-title {
+        margin: 0 0 20px;
+        font-family: var(--tt-font-2);
+        font-size: 32px;
+        font-weight: 600;
+        line-height: 1.125;
+        text-align: center;
+        color: var(--tt-clr-h-1);
+
+        @media #{$xs} {
+            font-size: 26px;
+        }
+    }
+
+    // two columns 12 apart, the destination and the button across both
+    &-form {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+
+        @media (max-width: 575px) {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    &-field {
+        min-width: 0;
+
+        &.is-wide {
+            grid-column: 1 / -1;
+        }
+    }
+
+    // the label 28 high, 6 above the 56px box
+    &-label {
+        display: block;
+        margin-bottom: 6px;
+        font-family: var(--tt-font-2);
+        font-size: 18px;
+        font-weight: 400;
+        line-height: 28px;
+        color: var(--tt-clr-h-1);
+
+        .req {
+            color: var(--tt-clr-pr-1);
+        }
+    }
+
+    // the icon sits in a 44px beige square 6 in, the arrow turns over when the list is open
+    &-select {
+        position: relative;
+
+        .ico {
+            position: absolute;
+            top: 6px;
+            left: 6px;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 8px;
+            background: var(--tt-clr-bg-1);
+            pointer-events: none;
+        }
+
+        .icon,
+        .arrow {
+            display: block;
+            background: var(--tt-clr-h-1);
+            -webkit-mask-size: contain;
+            mask-size: contain;
+            -webkit-mask-repeat: no-repeat;
+            mask-repeat: no-repeat;
+            -webkit-mask-position: center;
+            mask-position: center;
+        }
+
+        .icon {
+            width: 20px;
+            height: 20px;
+        }
+
+        .arrow {
+            position: absolute;
+            top: 50%;
+            right: 16px;
+            z-index: 1;
+            width: 16px;
+            height: 16px;
+            transform: translateY(-50%);
+            transition: var(--tt-cube-1);
+            pointer-events: none;
+        }
+
+        .nice-select.open ~ .arrow {
+            transform: translateY(-50%) rotate(180deg);
+        }
+    }
+
+    // the inputs and the nice-select box (it copies this class): the text is the ink at 60%
+    &-select-input {
+        display: block;
+        float: none;
+        width: 100%;
+        height: 56px;
+        padding: 0 44px 0 66px;
+        border: 1px solid rgb(10 10 10 / 16%);
+        border-radius: 10px;
+        background: #fff;
+        font-family: var(--tt-font-2);
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 54px;
+        color: rgb(10 10 10 / 60%);
+        cursor: pointer;
+        transition: var(--tt-cube-1);
+
+        &::placeholder {
+            color: rgb(10 10 10 / 60%);
+            opacity: 1;
+        }
+
+        &:is(input) {
+            color: var(--tt-clr-h-1);
+            cursor: text;
+        }
+
+        &:hover {
+            border-color: rgb(10 10 10 / 32%);
+        }
+
+        &:focus,
+        &.open {
+            border-color: var(--tt-clr-h-1);
+            outline: 0;
+        }
+
+        // the markup has its own arrow
+        &::after {
+            display: none;
+        }
+
+        .current {
+            display: block;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        // the list opens upwards: the card is at the foot of the hero, and the hero clips what leaves it
+        .list {
+            top: auto;
+            right: 0;
+            bottom: 100%;
+            max-height: 252px;
+            margin: 0 0 8px;
+            padding: 6px;
+            overflow-y: auto;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgb(0 0 0 / 14%);
+            transform-origin: 50% 100%;
+            transform: scale(0.94) translateY(8px);
+        }
+
+        &.open .list {
+            transform: none;
+        }
+
+        .option {
+            min-height: 0;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 15px;
+            line-height: 24px;
+            color: var(--tt-clr-h-1);
+
+            &:hover,
+            &.focus,
+            &.selected.focus {
+                background: var(--tt-clr-bg-1);
+            }
+
+            &.selected {
+                font-weight: 600;
+            }
+
+            // the placeholder is not a choice
+            &.disabled {
+                display: none;
+            }
+        }
+    }
+
+    // 20 under the fields: the grid gap 12 and 8 more
+    &-submit {
+        grid-column: 1 / -1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 56px;
+        margin-top: 8px;
+        border-radius: 10px;
+        background: #0A0A0A;
+        font-family: var(--tt-font-2);
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 1.5;
+        color: #fff;
+        transition: var(--tt-cube-1);
+
+        &:hover {
+            background: var(--tt-clr-pr-1);
+        }
+    }
+}
+
+@keyframes tt-hero-3-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+/*
+    tt-hero-3-end
+*/

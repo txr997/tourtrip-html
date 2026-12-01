@@ -1,0 +1,243 @@
+@use '../abstracts/variables' as *;
+
+
+/*
+    tt-contact-3-start
+*/
+.tt-contact-3 {
+    // 1920 design, 1424 high: the photo 1048 (650 over the card, 398 behind it), the card 700 x 774 ends the section
+    &-area {
+        --pt: clamp(260px, 33.85vw, 650px);
+        position: relative;
+        padding-top: var(--pt);
+        background: var(--tt-clr-bg-1);
+    }
+
+    &-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: calc(var(--pt) + 398px);
+    }
+
+    &-wrap {
+        position: relative;
+        z-index: 1;
+    }
+
+    // 60 in; the title 36 high, 16, the text, 40, the form
+    &-card {
+        width: 700px;
+        max-width: 100%;
+        margin: 0 auto;
+        padding: 60px;
+        border-radius: 28px;
+        background: #fff;
+
+        @media #{$md} {
+            padding: 44px;
+        }
+
+        @media #{$xs} {
+            padding: 28px 18px;
+            border-radius: 20px;
+        }
+    }
+
+    &-title {
+        margin: 0 0 16px;
+        font-family: var(--tt-font-2);
+        font-size: 32px;
+        font-weight: 600;
+        line-height: 1.125;
+        color: var(--tt-clr-h-1);
+
+        @media #{$xs} {
+            font-size: 26px;
+        }
+    }
+
+    // two columns 12 apart, the rows 16 apart
+    &-form {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px 12px;
+        margin-top: 40px;
+
+        @media (max-width: 575px) {
+            grid-template-columns: minmax(0, 1fr);
+            margin-top: 28px;
+        }
+    }
+
+    &-field {
+        min-width: 0;
+
+        &.is-wide {
+            grid-column: 1 / -1;
+        }
+    }
+
+    // the label 28 high, 6 above the box
+    &-label {
+        display: block;
+        margin-bottom: 6px;
+        font-family: var(--tt-font-2);
+        font-size: 18px;
+        font-weight: 400;
+        line-height: 28px;
+        color: var(--tt-clr-h-1);
+
+        .req {
+            color: var(--tt-clr-pr-1);
+        }
+    }
+
+    &-box {
+        position: relative;
+
+        .icon,
+        .arrow {
+            position: absolute;
+            top: 18px;
+            z-index: 1;
+            width: 20px;
+            height: 20px;
+            background: var(--tt-clr-h-1);
+            -webkit-mask-size: contain;
+            mask-size: contain;
+            -webkit-mask-repeat: no-repeat;
+            mask-repeat: no-repeat;
+            -webkit-mask-position: center;
+            mask-position: center;
+            pointer-events: none;
+        }
+
+        .icon {
+            left: 16px;
+        }
+
+        .arrow {
+            right: 16px;
+            transition: var(--tt-cube-1);
+        }
+
+        .nice-select.open ~ .arrow {
+            transform: rotate(180deg);
+        }
+    }
+
+    // the inputs, the textarea and the nice-select box (it copies this class): 56 high, the text is the ink at 60%
+    &-input {
+        display: block;
+        float: none;
+        width: 100%;
+        height: 56px;
+        padding: 0 44px 0 46px;
+        border: 1px solid rgb(10 10 10 / 16%);
+        border-radius: 10px;
+        background: #fff;
+        font-family: var(--tt-font-2);
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 54px;
+        color: rgb(10 10 10 / 60%);
+        transition: var(--tt-cube-1);
+
+        &::placeholder {
+            color: rgb(10 10 10 / 60%);
+            opacity: 1;
+        }
+
+        &:is(input, textarea) {
+            color: var(--tt-clr-h-1);
+        }
+
+        &:hover {
+            border-color: rgb(10 10 10 / 32%);
+        }
+
+        &:focus,
+        &.open {
+            border-color: var(--tt-clr-h-1);
+            outline: 0;
+        }
+
+        &.is-area {
+            height: 160px;
+            padding: 16px;
+            line-height: 24px;
+            resize: vertical;
+        }
+
+        // the markup has its own arrow
+        &::after {
+            display: none;
+        }
+
+        .current {
+            display: block;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .list {
+            right: 0;
+            max-height: 252px;
+            margin: 8px 0 0;
+            padding: 6px;
+            overflow-y: auto;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgb(0 0 0 / 14%);
+        }
+
+        .option {
+            min-height: 0;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 15px;
+            line-height: 24px;
+            color: var(--tt-clr-h-1);
+
+            &:hover,
+            &.focus,
+            &.selected.focus {
+                background: var(--tt-clr-bg-1);
+            }
+
+            &.selected {
+                font-weight: 600;
+            }
+
+            // the placeholder is not a choice
+            &.disabled {
+                display: none;
+            }
+        }
+    }
+
+    &-submit {
+        grid-column: 1 / -1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 56px;
+        border-radius: 10px;
+        background: #0A0A0A;
+        font-family: var(--tt-font-2);
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 1.5;
+        color: #fff;
+        transition: var(--tt-cube-1);
+
+        &:hover {
+            background: var(--tt-clr-pr-1);
+        }
+    }
+}
+/*
+    tt-contact-3-end
+*/

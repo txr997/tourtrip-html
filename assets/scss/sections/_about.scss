@@ -567,3 +567,17 @@
 /*
     tt-about-2-end
 */
+
+
+// home 3: beige page, white stat cards with a beige icon square
+.tt-about-2-area.is-h3 {
+    background: var(--tt-clr-bg-1);
+
+    .tt-about-2-stat {
+        background: #fff;
+    }
+
+    .tt-about-2-stat-icon {
+        background: var(--tt-clr-bg-1);
+    }
+}

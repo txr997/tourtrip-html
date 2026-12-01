@@ -195,3 +195,10 @@
 /*
     tt-cat-1-end
 */
+
+
+// home 3: beige page, no foot (the destination section starts right under the cards)
+.tt-cat-1-area.is-h3 {
+    padding-bottom: 0;
+    background: var(--tt-clr-bg-1);
+}
