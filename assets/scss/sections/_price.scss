@@ -10,6 +10,7 @@
         --lap: min(142px, 7.4vw);
         --gap: 132px;
         position: relative;
+        container-type: inline-size;
         margin-top: calc(var(--lap) * -1);
         padding: calc(var(--lap) + var(--gap)) 0 var(--gap);
         background: #fff;
@@ -74,15 +75,28 @@
         background: #FFF8ED;
     }
 
-    // the landmarks: 1920 x 1575 from the top-left corner, only a trace of them over the beige
+    // the landmarks, only a trace of them; masked to the beige shape (wave 100 / fill / wave 105 of 1920, in cqw) so they never pass its waves
     &-landmarks {
+        --wave-t: 5.2083cqw;
+        --wave-b: 5.4688cqw;
         position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        aspect-ratio: 1920 / 1575;
+        inset: 0;
         mix-blend-mode: luminosity;
         pointer-events: none;
+        -webkit-mask-image:
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 100' preserveAspectRatio='none'%3E%3Cpath d='M0 84C86.8 63.4 299.9 4.6 556.7.4 984.6-6.6 978.1 39.3 1370.3 74.7 1643.6 99.3 1823.7 58.3 1920 43.7V100H0Z'/%3E%3C/svg%3E"),
+            linear-gradient(#000, #000),
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 1470 1920 105' preserveAspectRatio='none'%3E%3Cpath d='M0 1470H1920V1490.3C1833.2 1510.9 1620.1 1569.7 1363.3 1573.9 935.4 1580.9 941.9 1535 549.7 1499.7 276.4 1475 96.3 1516 0 1530.6Z'/%3E%3C/svg%3E");
+        mask-image:
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 100' preserveAspectRatio='none'%3E%3Cpath d='M0 84C86.8 63.4 299.9 4.6 556.7.4 984.6-6.6 978.1 39.3 1370.3 74.7 1643.6 99.3 1823.7 58.3 1920 43.7V100H0Z'/%3E%3C/svg%3E"),
+            linear-gradient(#000, #000),
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 1470 1920 105' preserveAspectRatio='none'%3E%3Cpath d='M0 1470H1920V1490.3C1833.2 1510.9 1620.1 1569.7 1363.3 1573.9 935.4 1580.9 941.9 1535 549.7 1499.7 276.4 1475 96.3 1516 0 1530.6Z'/%3E%3C/svg%3E");
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-size: 100% var(--wave-t), 100% calc(100% - var(--wave-t) - var(--wave-b) + 2px), 100% var(--wave-b);
+        mask-size: 100% var(--wave-t), 100% calc(100% - var(--wave-t) - var(--wave-b) + 2px), 100% var(--wave-b);
+        -webkit-mask-position: 0 0, 0 calc(var(--wave-t) - 1px), 0 100%;
+        mask-position: 0 0, 0 calc(var(--wave-t) - 1px), 0 100%;
     }
 
     &-wrap {
@@ -350,7 +364,7 @@
     }
 
     &-video {
-        min-height: 224px;
+        height: 224px;
         border-radius: 20px;
 
         @media #{$lg,$md,$sm,$xs} {
