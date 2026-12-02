@@ -1,0 +1,112 @@
+@use '../abstracts/variables' as *;
+
+
+/*
+    tt-error-1-start
+*/
+.tt-error-1 {
+    &-area {
+        position: relative;
+        padding: 132px 0;
+        background: var(--tt-clr-bg-1);
+
+        @media #{$xxl} {
+            padding: 120px 0;
+        }
+
+        @media #{$xl} {
+            padding: 108px 0;
+        }
+
+        @media #{$lg} {
+            padding: 96px 0;
+        }
+
+        @media #{$md} {
+            padding: 80px 0;
+        }
+
+        @media #{$xs} {
+            padding: 64px 0;
+        }
+    }
+
+    &-wrap {
+        max-width: 720px;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    // 4 - photo - 4: the circle is sized in em, so it follows the number
+    &-num {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.04em;
+        font-family: var(--tt-font-2);
+        font-weight: 700;
+        font-size: 220px;
+        line-height: 1;
+        letter-spacing: -0.02em;
+        color: var(--tt-clr-h-1);
+
+        @media #{$xxl} {
+            font-size: 200px;
+        }
+
+        @media #{$xl} {
+            font-size: 180px;
+        }
+
+        @media #{$lg} {
+            font-size: 160px;
+        }
+
+        @media #{$md} {
+            font-size: 140px;
+        }
+
+        @media #{$sm} {
+            font-size: 120px;
+        }
+
+        @media #{$xs} {
+            font-size: 92px;
+        }
+    }
+
+    // flex: the img is not set on the 220px line box of the number
+    &-zero {
+        display: flex;
+        flex: none;
+        width: 0.72em;
+        height: 0.72em;
+        border: 0.04em solid var(--tt-clr-pr-1);
+        border-radius: 50%;
+    }
+
+    &-title {
+        margin-top: 24px;
+    }
+
+    &-text {
+        max-width: 560px;
+        margin: 16px auto 0;
+    }
+
+    &-btns {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        margin-top: 40px;
+
+        @media #{$xs} {
+            margin-top: 32px;
+        }
+    }
+}
+/*
+    tt-error-1-end
+*/

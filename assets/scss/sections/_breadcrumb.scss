@@ -1,0 +1,184 @@
+@use '../abstracts/variables' as *;
+
+
+/*
+    tt-bread-1-start
+*/
+.tt-bread-1 {
+    // 1920 design, 460 high: the header 72 on top, 96 to the label, the content 176, 116 below
+    &-area {
+        position: relative;
+        padding: 168px 0 116px;
+        background-color: #eaf4ff;
+
+        @media #{$xxl} {
+            padding-top: 156px;
+        }
+
+        @media #{$xl} {
+            padding-top: 144px;
+        }
+
+        @media #{$lg} {
+            padding-top: 136px;
+        }
+
+        @media #{$md,$sm} {
+            padding: 128px 0 80px;
+        }
+
+        @media #{$xs} {
+            padding: 120px 0 64px;
+        }
+    }
+
+    &-bg {
+        position: absolute;
+        inset: 0;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+    }
+
+    // the white wash of the design: the photo stays pale everywhere, whitest on the left and at the top
+    &-fade {
+        position: absolute;
+        inset: 0;
+        background:
+            linear-gradient(180deg, rgb(255 255 255 / 55%) 0%, rgb(255 255 255 / 0%) 60%),
+            linear-gradient(90deg, rgb(255 255 255 / 85%) 0%, rgb(255 255 255 / 60%) 30%, rgb(255 255 255 / 38%) 65%, rgb(255 255 255 / 30%) 100%);
+
+        @media #{$md,$sm,$xs} {
+            background: rgb(255 255 255 / 70%);
+        }
+    }
+
+    // the cloud bank (2263 x 489): starts 300px down and 195px left of the 1920 frame
+    &-cloud {
+        position: absolute;
+        top: 65.22%;
+        left: -10.16%;
+        width: 117.86%;
+        aspect-ratio: 2263 / 489;
+        pointer-events: none;
+
+        @media #{$md,$sm,$xs} {
+            top: auto;
+            bottom: -12%;
+            left: -25%;
+            width: 150%;
+        }
+    }
+
+    &-content {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    &-label {
+        font-family: var(--tt-font-1);
+        font-size: 18px;
+        line-height: 1.4444;
+        color: var(--tt-clr-pr-1);
+        margin-bottom: 0;
+
+        @media #{$xs} {
+            font-size: 16px;
+        }
+    }
+
+    // Manrope 64/72, the last word blue and bold
+    &-title {
+        font-family: var(--tt-font-2);
+        font-weight: 500;
+        font-size: 64px;
+        line-height: 1.125;
+        letter-spacing: -0.02em;
+        color: var(--tt-clr-h-1);
+        margin-bottom: 0;
+
+        .has-blue {
+            font-weight: 700;
+            color: var(--tt-clr-sd-1);
+        }
+
+        @media #{$xxl} {
+            font-size: 60px;
+        }
+
+        @media #{$xl} {
+            font-size: 56px;
+        }
+
+        @media #{$lg} {
+            font-size: 52px;
+        }
+
+        @media #{$md} {
+            font-size: 48px;
+        }
+
+        @media #{$sm} {
+            font-size: 44px;
+        }
+
+        @media #{$xs} {
+            font-size: 36px;
+        }
+    }
+
+    // the white pill: 46 high, 22px sides, 10 between the crumbs and the chevrons
+    &-crumb {
+        display: inline-flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 11px 22px;
+        border-radius: 100px;
+        background: #fff;
+
+        @media #{$xs} {
+            gap: 8px;
+            padding: 9px 18px;
+        }
+    }
+
+    &-link {
+        font-family: var(--tt-font-1);
+        font-size: 16px;
+        line-height: 1.5;
+        color: var(--tt-clr-p-1);
+        transition: var(--tt-cube-1);
+
+        &:hover {
+            color: var(--tt-clr-pr-1);
+        }
+
+        &:is(.is-current) {
+            font-weight: 500;
+            color: var(--tt-clr-pr-1);
+        }
+    }
+
+    // the chevron: 5 x 9 in the design
+    &-sep {
+        flex: none;
+        width: 5px;
+        height: 9px;
+        background: var(--tt-clr-h-1);
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        transform: scaleX(-1);
+    }
+}
+/*
+    tt-bread-1-end
+*/

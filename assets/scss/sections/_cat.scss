@@ -199,6 +199,10 @@
 
 // home 3: beige page, no foot (the destination section starts right under the cards)
 .tt-cat-1-area.is-h3 {
+    z-index: 1;
     padding-bottom: 0;
+    // clip only the sides, so the hover shadow can fall below the cards
+    overflow: visible;
+    overflow-x: clip;
     background: var(--tt-clr-bg-1);
 }
